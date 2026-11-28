@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import GraphStepVisualizer from '../../../components/interactive/GraphStepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “软件需求变更，就像是在一辆以时速 120 公里行驶在高速公路上的大巴车上换轮胎。”
 
@@ -242,35 +242,7 @@ export const crSteps = [
 
 ## 概念巩固与自测
 
-<QuizCard
-  client:visible
-  category="流程时序考查"
-  question="在规范的软件需求变更管理流程中，当一项变更请求（CR）被提出并通过初步受理后，项目团队接下来紧接着应该展开的工程活动是："
-  options={[
-    "直接组织程序员修改系统源代码以验证技术效果",
-    "组织架构与需求专家开展系统性的变更影响分析 (Impact Analysis)",
-    "直接由项目经理签署同意并立即修改需求基线文档",
-    "向客户开具违约索赔账单以倒逼客户撤回该变更"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：变更管理有着极其严格的时序规范。变更请求提出后，紧接着必须进行的是‘评估变更影响（影响分析）’，系统性评估其对冲突、工期、成本、质量属性等 13 个维度的波及面，形成书面报告呈报给 CCB 进行审定。在 CCB 做出批准决策之前，严禁直接修改代码（选项 A）或擅自变更基线（选项 C）。"
-/>
-
----
-
-<QuizCard
-  client:visible
-  category="组织与权责辨析"
-  question="变更控制委员会（CCB）是软件工程中裁决变更的核心中枢。下列关于 CCB 成员组成与核心工作职责的论述中，正确的是："
-  options={[
-    "CCB 是一个常设的技术编码小组，主要由一线资深程序员组成，负责直接编写业务补丁代码",
-    "人力资源部门主管通常是 CCB 的核心固定成员，负责审核变更带来的员工考勤变动",
-    "CCB 的核心职责是制定变更决策、协商约定因变更而调整的资源与进度、并维持各方沟通通畅",
-    "只要客户代表单方面口头同意，项目经理即可绕过 CCB 独立决定重大需求变更的落地"
-  ]}
-  answer={2}
-  explanation="选项 C 正确：课件与标准规范明确定义 CCB 的三大工作职责为‘制定决策、协商约定、交流情况’。选项 A 错误：CCB 是决策与协调机构，绝不是写代码的；选项 B 错误：人力资源部门不属于 CCB 核心技术与业务决策成员；选项 D 错误：任何重大变更都必须经 CCB 联席评估与正式审定，严禁个人私自绕过。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="13-change-management" />
 
 ---
 

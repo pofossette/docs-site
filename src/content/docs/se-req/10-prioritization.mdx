@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 import { Aside } from '@astrojs/starlight/components';
 
 > “如果一艘泰坦尼克号正在下沉，而救生艇的荷载名额极其有限，船长绝不能对所有乘客说‘每个人都拥有同等最高登艇优先级’。在软件工程中，时间、预算与研发人月永远是有限的硬约束。如果所有需求都被标为‘最高优先级’，那就意味着没有任何需求拥有真正的优先级。”
@@ -189,32 +189,4 @@ $$\text{Priority}_i = \frac{\text{Value\%}_i}{\text{Cost\%}_i \times W_{\text{co
 
 ## 六、随堂通关自测
 
-<QuizCard
-  client:visible
-  category="第10讲 · 优先级设定陷阱"
-  question="软件工程经验统计表明，如果完全让用户或业务方自主设定需求优先级，通常会导致严重失衡。他们往往会将大约多少比例的需求设定为高优先级？"
-  options={[
-    "50% 设定为高优先级",
-    "65% 设定为高优先级",
-    "85% 设定为高优先级（中等 10%，低等 5%）",
-    "95% 设定为高优先级"
-  ]}
-  answer={2}
-  explanation="正确答案是 C。如果让用户自主设定优先级，他们通常会将约 85% 的需求设定为高优先级，约 10% 设定为中等，仅有 5% 设定为低优先级。这会导致优先级名存实亡，因此需要定量或半定量模型进行科学约束。"
-/>
-
-<div style="margin-top: 1.5rem;"></div>
-
-<QuizCard
-  client:visible
-  category="第10讲 · Wiegers 模型量化原理"
-  question="在 Karl Wiegers 优先级定量计算模型中，相对收益 (Benefit) 与相对损失 (Penalty) 的经典推荐配置权重通常为："
-  options={[
-    "1 : 1",
-    "2 : 1",
-    "1 : 2",
-    "3 : 1"
-  ]}
-  answer={1}
-  explanation="正确答案是 B。Karl Wiegers 推荐的经典打分权重体系中，相对收益权重设为 2（正面商业驱动），相对损失权重设为 1（防范负面惩罚），成本权重设为 1.0，技术风险权重设为 0.5。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="10-prioritization" />

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 import { Aside } from '@astrojs/starlight/components';
 
 > “口头约定是软件工程灾难的摇篮。没有落到纸面上的需求，在程序员眼里就是不存在的幻影；而含糊不清的文档，则会把一艘本该乘风破浪的远洋货轮引向触礁的暗礁区。”
@@ -192,32 +192,4 @@ flowchart LR
 
 ## 六、随堂通关自测
 
-<QuizCard
-  client:visible
-  category="第07讲 · 需求工程交付物规范"
-  question="在软件需求工程生命周期中，需求开发工作最终形成并作为开发、测试与验收唯一法定技术依据的成果是："
-  options={[
-    "可行性分析报告 (Feasibility Study Report)",
-    "软件需求规格说明书 (SRS)",
-    "软件体系结构设计说明书 (SDD)",
-    "项目实施进度计划表 (Project Schedule)"
-  ]}
-  answer={1}
-  explanation="正确答案是 B。需求开发的四大活动（获取、分析、编写文档、验证）最终形成的正式法定技术成果就是《软件需求规格说明书》（SRS）。它是后续设计、编码、测试和验收的核心基线。"
-/>
-
-<div style="margin-top: 1.5rem;"></div>
-
-<QuizCard
-  client:visible
-  category="第07讲 · 需求编制管理机制"
-  question="在编制软件需求规格说明书 (SRS) 过程中，针对因外部客观条件受限暂时无法确定细节的需求条目，工程界公认的标准管理标记是："
-  options={[
-    "DFD (Data Flow Diagram)",
-    "CCB (Change Control Board)",
-    "TBD (To Be Determined)",
-    "UML (Unified Modeling Language)"
-  ]}
-  answer={2}
-  explanation="正确答案是 C。TBD（To Be Determined，待确定）是 SRS 中用于显式标注暂时无法确定的需求细节并集中管理的标志。必须记录编号、描述、责任人和解决截止日期，并在项目封板前清零销项。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="07-srs-spec" />

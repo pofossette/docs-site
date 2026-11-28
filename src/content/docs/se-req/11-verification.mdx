@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “软件开发中最昂贵、最可怕的悲剧，不是技术攻关攻不下来，而是整个工程团队历经九死一生交付的系统，根本就不是客户想要的东西。”
 
@@ -266,35 +266,7 @@ flowchart LR
 
 ## 概念巩固与自测
 
-<QuizCard
-  client:visible
-  category="核心概念辨析"
-  question="在软件沟通与需求确认过程中，为了有效避免信息在层级传递中严重失真，必须依靠的两大关键工程手段是："
-  options={[
-    "需求分析与领域建模 (Analysis & Modeling)",
-    "需求文档化与同行评审 (Documentation & Review)",
-    "快速原型设计与增量编码 (Prototyping & Coding)",
-    "深度访谈与多轮问卷调查 (Interview & Questionnaire)"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：在沟通学与软件工程理论中，口头沟通具有极高的信息衰减率。避免失真的两大核心工程支柱正是‘文档化（将模糊想法落实为文字图表）’与‘评审（组织多方对文档进行严密核查对齐）’。选项 A 属于需求分析手段；选项 C 偏向实现与探针；选项 D 属于获取手段。"
-/>
-
----
-
-<QuizCard
-  client:visible
-  category="工程规范实战"
-  question="在一次 IEEE 830 SRS 正式审查会议（Inspection Meeting）上，审查员指出‘第 4.2 节的密码重置逻辑未定义短信验证码失效时效’。此时会议的最佳推进动作应当是："
-  options={[
-    "主持人叫停朗读，组织架构师与作者当场在白板上设计验证码 Redis 存储架构并确定 5 分钟超时时效",
-    "记录员迅速在缺陷清单中登记‘第 4.2 节缺失验证码时效定义’，主持人制止发散讨论，宣读者继续朗读下一条需求",
-    "作者向评审人员解释系统默认采用业界通用的 5 分钟方案，认为文档无需赘述，建议直接跳过此项",
-    "由于文档存在阻断性重大缺陷，主持人宣布立刻终止本次审查会议，所有人退场等待重新预约"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：正式审查会议的核心铁律是‘只发现并记录缺陷，严禁在会议现场发散讨论解决方案’。现场讨论不仅会严重超时、打断评审节奏，而且仓促讨论出的方案往往缺乏全局深思熟虑。正确做法是记录员登记缺陷，作者会后在返工（Rework）阶段独立思考修改，主持人把控节奏继续推进后续审查。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="11-verification" />
 
 ---
 

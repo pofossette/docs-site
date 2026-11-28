@@ -7,7 +7,7 @@ sidebar:
 
 import GraphStepVisualizer from '../../../components/interactive/GraphStepVisualizer';
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 import { Aside } from '@astrojs/starlight/components';
 
 > “如果用纯自然语言去描述复杂的业务规则，一千个程序员会脑补出一千种互不兼容的系统架构。需求建模就是给软件业务逻辑拍摄精准的‘X光透视图’。”
@@ -264,32 +264,4 @@ flowchart TD
 
 ## 七、随堂通关自测
 
-<QuizCard
-  client:visible
-  category="第06讲 · 结构化建模核心概念"
-  question="在数据流图 (DFD) 语法规则与规范审查中，下列哪一种数据流连线是完全合法且符合规范的？"
-  options={[
-    "外部实体 (Entity) 直接向数据存储 (Data Store) 写入原始日志记录",
-    "两个数据存储 (Data Store) 之间为了实现主备同步直接建立连线",
-    "外部实体 (Entity) 直接与另一个外部实体 (Entity) 进行数据传递",
-    "外部实体 (Entity) 将订单数据流送入加工处理 (Process)，处理后再写入数据存储"
-  ]}
-  answer={3}
-  explanation="正确答案是 D。DFD 中外部实体不能直接访问数据存储，不能直接连接外部实体，数据存储之间也不能直接传递数据流。所有的输入与写入都必须经由加工（Process）进行转换调度。"
-/>
-
-<div style="margin-top: 1.5rem;"></div>
-
-<QuizCard
-  client:visible
-  category="第06讲 · 建模工具选型与反模式"
-  question="某研发团队在评审订单模块的 DFD 时，发现加工 3.2 '生成财务月结单' 没有任何输入数据流连入，却源源不断向外部财务系统输出对账报表。这种 DFD 反模式通常被称为："
-  options={[
-    "黑洞 (Black Hole)",
-    "奇迹 / 白洞 (Miracle / White Hole)",
-    "灰洞 (Grey Hole)",
-    "重力陷阱 (Gravity Trap)"
-  ]}
-  answer={1}
-  explanation="正确答案是 B。奇迹（Miracle，又称白洞）指一个加工只有输出流而没有任何输入流，违背了数据守恒原则；黑洞（Black Hole）指只有输入流没有输出流；灰洞（Grey Hole）指输出无法由输入推导得出。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="06-modeling" />

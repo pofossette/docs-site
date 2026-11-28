@@ -4,7 +4,7 @@ description: 语法树赋予结构，语义分析赋予灵魂。深度剖析 SDD
 ---
 
 import AstVisualizer from '../../../components/interactive/AstVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 ## 1. 结构与灵魂：为什么仅有语法分析还不够？
 
@@ -254,71 +254,4 @@ export const annotatedTreeData = {
 
 ## 8. 核心考点与概念自测
 
-<QuizCard
-  client:visible
-  category="S-属性 vs L-属性分类"
-  question="关于 S-属性文法和 L-属性文法的关系与特性，下列哪一项说法是完全正确的？"
-  options={[
-    {
-      text: "S-属性文法必定是 L-属性文法，因为只包含综合属性的文法天然满足 L-属性文法的依赖约束。",
-      isCorrect: true,
-      explanation: "正确！L-属性文法允许综合属性，也允许受限的继承属性。如果一个文法只有综合属性（即 S-属性文法），它自然属于 L-属性文法的真子集。"
-    },
-    {
-      text: "L-属性文法必定是 S-属性文法，两者是完全等价的文法类别。",
-      isCorrect: false,
-      explanation: "错误。L-属性文法可以包含继承属性，而 S-属性文法严禁任何继承属性。"
-    },
-    {
-      text: "S-属性文法只能用于自顶向下分析，不能与 LR 分析器协同工作。",
-      isCorrect: false,
-      explanation: "错误。S-属性文法恰恰是自底向上 LR 分析器的最佳搭档，在每次产生式归约时顺便弹出子节点属性计算父节点属性即可。"
-    }
-  ]}
-/>
-
-<QuizCard
-  client:visible
-  category="L-属性文法依赖限制法则"
-  question="在产生式 A → X1 X2 ... Xn 中，为什么符号 Xj 的继承属性绝对不能依赖其右侧兄弟符号 Xk (k > j) 的属性？"
-  options={[
-    {
-      text: "因为在标准的自左向右深度优先扫描中，右侧符号 Xk 尚未被访问求值，逆向依赖将破坏单趟（Single-Pass）边扫描边翻译的能力。",
-      isCorrect: true,
-      explanation: "正确！从左至右单趟扫描是高效编译器的生命线。如果依赖右侧，就必须引入昂贵的回溯或两趟完整树重构。"
-    },
-    {
-      text: "因为依赖右侧符号会导致词法分析器发生回溯爆栈。",
-      isCorrect: false,
-      explanation: "错误。词法分析早在此之前就已经完成，这是语义分析阶段的求值拓扑约束。"
-    },
-    {
-      text: "因为上下文无关文法数学上严禁右侧符号出现任何属性。",
-      isCorrect: false,
-      explanation: "错误。右侧符号完全可以拥有属性，只是不能向左逆流传递给较早的兄弟节点。"
-    }
-  ]}
-/>
-
-<QuizCard
-  client:visible
-  category="属性依赖图与无环性"
-  question="在为带有属性的语法树构建属性依赖图时，如果在依赖图中检测到了有向环路（Directed Cycle），这代表什么？"
-  options={[
-    {
-      text: "说明该语义定义中存在循环依赖，无法通过拓扑排序找到有限步求值序列，文法设计存在死锁缺陷。",
-      isCorrect: true,
-      explanation: "正确！拓扑排序要求图必须是有向无环图（DAG）。出现有向环意味着若干属性互为因果前提，无法求解。"
-    },
-    {
-      text: "说明程序代码中一定包含 while 或 for 死循环。",
-      isCorrect: false,
-      explanation: "错误。属性依赖图反映的是编译期属性之间的求值关系，与被编译源码运行期的控制流循环没有直接因果对应关系。"
-    },
-    {
-      text: "说明需要使用 BFS 代替 DFS 才能完成属性求解。",
-      isCorrect: false,
-      explanation: "错误。只要图中存在有向环，无论是 BFS 还是 DFS 都无法给出拓扑排序。"
-    }
-  ]}
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="07-semantics" />

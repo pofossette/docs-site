@@ -4,7 +4,7 @@ description: 深入控制流图基本块、交汇算子、转移方程与格论�
 ---
 
 import GraphStepVisualizer from '../../../components/interactive/GraphStepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 import { Aside } from '@astrojs/starlight/components';
 
 # 10. 全局数据流分析：洞察变量的生老病死
@@ -180,30 +180,4 @@ export const liveVarSteps = [
 
 ## 5. 核心难点自测与巩固
 
-<QuizCard
-  client:visible
-  category="数据流分析三剑客"
-  question="关于三大经典数据流分析的方向、交汇算子与应用场景，下列组合完全正确的是："
-  options={[
-    "到达定值：前向 + 并集 (May)；活跃变量：后向 + 并集 (May)；可用表达式：前向 + 交集 (Must)。",
-    "到达定值：后向 + 交集 (Must)；活跃变量：前向 + 并集 (May)；可用表达式：后向 + 并集 (May)。",
-    "三大分析均为前向分析，算子全为交集以保证最高安全性。",
-    "可用表达式采用后向分析，用于计算变量死活并引导寄存器分配。"
-  ]}
-  answer={0}
-  explanation="正确！到达定值顺流而下（前向），只要某条路径可达即可（并集）；活跃变量逆流而上（后向），只要未来任一分支还需要读取就算存活（并集）；可用表达式顺流而下（前向），必须在所有路径上都计算过才敢消除（交集）。"
-/>
-
-<QuizCard
-  client:visible
-  category="格论与迭代初始化"
-  question="在可用表达式（Available Expressions）分析中，为什么非入口节点的初始值必须设为全集 U，而不能设为空集 ∅？"
-  options={[
-    "因为交汇算子是交集 ∩；若初始为 ∅，任何集合与 ∅ 求交集永远为 ∅，会导致算法直接死锁在空集，错失所有优化机会。",
-    "因为全集 U 能够使 CPU 指令流水线并行发射效率提高 50%。",
-    "因为操作系统只允许给编译器的集合分配偶数大小的内存空间。",
-    "这是为了防止程序在运行时发生除以零的硬件异常。"
-  ]}
-  answer={0}
-  explanation="正确！Must 分析从最乐观的最大元素（全集 U）出发，遇到不满足的路径逐步通过交集 ∩ 裁剪剔除；若从空集 ∅ 开始，交集运算将永远停留在 ∅，无法推导出任何有用的可用表达式！"
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="10-dataflow" />

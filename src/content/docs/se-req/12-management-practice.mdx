@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import CytoscapeCanvas from '../../../components/interactive/CytoscapeCanvas';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “施工图纸签字画押之后，绝不是锁进保险柜就万事大吉了。需求管理是贯穿软件全生命周期的施工看板与档案中枢。”
 
@@ -186,35 +186,7 @@ export const reqStateMachineElements = {
 
 ## 概念巩固与自测
 
-<QuizCard
-  client:visible
-  category="核心概念考查"
-  question="在软件需求管理体系中，团队成员已经承诺将在某一特定系统版本中实现的一组功能需求和非功能需求的集合，被称为："
-  options={[
-    "需求基线 (Requirements Baseline)",
-    "项目工作分解结构 (WBS)",
-    "需求跟踪矩阵 (RTM)",
-    "软件测试套件 (Test Suite)"
-  ]}
-  answer={0}
-  explanation="选项 A 正确：需求基线（Baseline）是软件配置管理与需求管理的核心概念，特指经各方正式评审、达成承诺并在某一特定发布版本中予以实现的需求集合。选项 B 是项目管理中对工作任务的层级拆解；选项 C 是需求与设计、代码、测试用例之间的双向追溯表；选项 D 是测试用例的打包集合。"
-/>
-
----
-
-<QuizCard
-  client:visible
-  category="状态机流转辨析"
-  question="某研发团队的后端开发人员小李完成了‘用户手机号一键登录’模块的接口编码，本地运行了单元测试并全部通过，随后通过 Git 提交合并到了 dev 开发分支。此时在敏捷需求管理看板上，该需求项的法定状态应更新为："
-  options={[
-    "已批准 (Approved)",
-    "已实现 (Implemented)",
-    "已验证 (Verified)",
-    "已关闭 (Closed)"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：当需求的代码已经编写完成并通过了单元测试、代码走查并合并入开发构建时，该需求正式进入‘已实现 (Implemented)’状态。注意：此时尚未经过集成测试、系统验收测试和业务真实环境验证，绝对不能标记为‘已验证 (Verified)’。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="12-management-practice" />
 
 ---
 

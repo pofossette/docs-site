@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import CytoscapeCanvas from '../../../components/interactive/CytoscapeCanvas';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “计划如果没有执行机制，就只是一纸空文；执行如果没有计划导航，就是盲人摸象。” —— 软件工程管理公理
 
@@ -182,28 +182,4 @@ export const dualCycleElements = {
 
 ## 7. 随堂巩固自测
 
-<QuizCard
-  client:visible
-  question="软件工程是确保软件开发质量的，需求工程是确保软件（ ）"
-  options={[
-    "需求范围",
-    "需求质量",
-    "开发过程",
-    "测试覆盖"
-  ]}
-  answer={1}
-  explanation="【答案解析】软件工程涵盖整个软件研发生命周期，保障整个软件开发的质量；而需求工程作为其前置关键分支，核心使命是确保软件“需求质量（Requirements Quality）”，防止劣质需求污染后续下游所有工序。"
-/>
-
-<QuizCard
-  client:visible
-  question="在需求工程过程中，处于细化阶段的第一次迭代，通过对每个业务事件进行流程分析、业务实体分析，并标识出所有用例的循环过程为（ ）"
-  options={[
-    "初始循环",
-    "脉络循环",
-    "细节循环",
-    "最终循环"
-  ]}
-  answer={1}
-  explanation="【答案解析】需求开发三次循环中：初始循环（Initial Cycle）明确目标愿景与宏观范围；脉络循环（Breadth Cycle）处于细化阶段第一次迭代，对业务事件进行流程与实体分析并标识出所有用例；细节循环（Depth Cycle）处于细化阶段第二次迭代，深入明确处理对象与字段规则。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="03-process-framework" />

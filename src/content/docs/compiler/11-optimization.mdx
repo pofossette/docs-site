@@ -4,7 +4,7 @@ description: 深入基本块划分、局部 DAG 优化四步构造法、变量�
 ---
 
 import GraphStepVisualizer from '../../../components/interactive/GraphStepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 # 11. 机器无关优化：化繁为简的艺术
 
@@ -206,30 +206,4 @@ $$\text{while } (t < 4 \times N)$$
 
 ## 4. 核心难点自测与巩固
 
-<QuizCard
-  client:visible
-  category="DAG 局部优化"
-  question="在基本块 DAG 局部优化中，对语句 A = B + C 构建节点时，若变量 A 原本已作为标签挂载在某个旧节点上，编译器必须执行的操作是："
-  options={[
-    "将变量标签 A 从旧节点彻底撕下，附加到计算 B + C 的新节点上。",
-    "保留旧节点上的 A 不动，新节点只能挂载临时变量 T。",
-    "将旧节点与新节点强制合并为一个超级节点。",
-    "直接报编译语法错误，禁止在基本块内对同一变量二次赋值。"
-  ]}
-  answer={0}
-  explanation="正确！这是变量重写时的“撕下标签”原则。A 被赋予新值后，其旧值已被物理覆写；后续指令若再引用 A，必须读取最新计算结果，因此必须从旧节点撕下贴至新节点；旧节点若无其他活跃变量引用，将在代码重构时作为死代码被安全剪枝！"
-/>
-
-<QuizCard
-  client:visible
-  category="循环优化"
-  question="在强度削弱（Strength Reduction）优化中，编译器通常将内层循环中的哪种高开销运算替换为低开销运算？"
-  options={[
-    "将随归纳变量线性递增的乘法运算替换为步长累加的加法运算。",
-    "将浮点数运算替换为字符串拼接运算。",
-    "将所有的 if-else 条件判断替换为无条件死循环。",
-    "将函数调用强制替换为操作系统系统调用中断。"
-  ]}
-  answer={0}
-  explanation="正确！强度削弱最经典的场景就是数组寻址：循环内对于形如 i * 4 的寻址偏移，将其转换为初值为 0、每次迭代执行 t = t + 4 的累加操作，将昂贵的乘法指令替换为单周期的轻量加法指令！"
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="11-optimization" />

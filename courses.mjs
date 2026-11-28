@@ -42,6 +42,7 @@ export const COURSES = {
       '13-change-management',
       '14-traceability',
       '15-summary',
+      '16-quiz-master',
     ],
   },
 };

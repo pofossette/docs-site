@@ -4,7 +4,7 @@ description: 深入活动记录栈帧解剖、调用约定、控制链与访问�
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 # 09. 运行时存储组织：程序在内存中如何呼吸？
 
@@ -372,30 +372,4 @@ export const stackSteps = [
 
 ## 6. 核心难点自测与巩固
 
-<QuizCard
-  client:visible
-  category="运行时存储"
-  question="关于活动记录中的动态链（Dynamic Link / Control Link）与静态链（Static Link / Access Link），下列说法正确的是："
-  options={[
-    "动态链记录函数被谁动态调入，用于返回时恢复现场；静态链指向词法外层作用域，用于跨层访问非局部变量。",
-    "动态链只在编译期确定，静态链在每次运行时动态改变。",
-    "C 语言因为支持高级闭包，因此每个函数必须强制生成静态链。",
-    "静态链和动态链本质是完全一样的指针，只是编译器为了冗余容错存了两份。"
-  ]}
-  answer={0}
-  explanation="正确！动态链反映的是运行期的调用历史（调用栈），函数返回时必须沿着动态链恢复调用者的 FP；而静态链反映的是源代码中的词法嵌套层级，用于访问外层函数的局部变量。C 语言不允许标准函数嵌套定义，因此常规编译不需要静态链！"
-/>
-
-<QuizCard
-  client:visible
-  category="作用域寻址优化"
-  question="在支持多层函数嵌套定义的语言中，Display 表相较于传统静态链的最大优势是什么？"
-  options={[
-    "Display 表用全局数组记录各层最新栈帧基址，将跨 k 层访问外层变量的时间复杂度从 O(k) 优化至 O(1)。",
-    "Display 表能够自动回收堆内存中未引用的垃圾对象。",
-    "Display 表彻底取消了函数调用栈，所有变量直接存储在高速寄存器中。",
-    "Display 表用于在操作系统崩溃时自动截屏保存当前窗口画面。"
-  ]}
-  answer={0}
-  explanation="正确！若仅靠静态链，跨 k 层需要连续解引用 k 次指针，耗时 O(k)；而 Display 表是一个以嵌套深度为下标的全局数组，Display[d] 直接记录嵌套深度为 d 的最新栈帧基址，访问任意层外层变量只需一条数组寻址指令即可直达！"
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="09-runtime" />

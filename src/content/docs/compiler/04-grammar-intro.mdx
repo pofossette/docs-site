@@ -4,7 +4,7 @@ description: 剖析括号匹配与正则语言局限性，引出泵引理直觉�
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 # 04. 语法分析前置篇：为什么有限状态机不够用了？
 
@@ -316,19 +316,7 @@ flowchart TD
 
 ## 概念巩固自测
 
-<QuizCard
-  client:visible
-  category="形式文法核心自测"
-  question="关于正规语言（Regular Language）与上下文无关语言（Context-Free Language, CFL）的本质区别，下列叙述正确的是？"
-  options={[
-    "正规语言能识别任意深度的对称嵌套结构（如 a^n b^n），但无法识别包含分支选择结构的语言。",
-    "有限自动机（DFA）由于缺乏可动态扩展的外置后进先出存储（栈），根据泵引理在面对任意深度的嵌套匹配时必然发生状态回绕从而丢失计数，而下推自动机（PDA）通过引入无限下推栈克服了这一缺陷。",
-    "任何上下文无关文法（CFG）都可以直接用简单的正则表达式（Regex）等价表达，两者在表达能力上是完全等价的。",
-    "二义性文法是指一个文法中非终结符的个数超过了终结符的个数，导致无法建立唯一的符号表映射。"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：有限自动机的物理内存上限由状态数 k 锁死，无法存储任意大的正整数 n；而下推自动机（PDA）引入了后进先出的栈结构，能够通过入栈和出栈精确匹配嵌套深度。选项 A 错误，正规语言绝对无法识别 a^n b^n；选项 C 错误，CFG 的表达能力严格大于正则表达式（Chomsky 2 型包含 3 型）；选项 D 错误，二义性文法的定义是同一个句子存在两棵不同的语法分析树。"
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="04-grammar-intro" />
 
 ---
 

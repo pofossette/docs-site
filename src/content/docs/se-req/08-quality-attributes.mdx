@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 import { Aside } from '@astrojs/starlight/components';
 
 > “制造一辆汽车，你既希望它车身轻如鸿毛、零百加速 2 秒（极致性能），又希望它拥有重型装甲、能抗火箭弹袭击（绝对安全），还希望它百公里油耗仅 2 升、售价不超过 5 万元（经济性）。任何有工程常识的工程师都会告诉你：这在物理上是不可能的。软件工程同样充满了这种‘既要、又要、还要’的天然矛盾。”
@@ -162,32 +162,4 @@ sequenceDiagram
 
 ## 五、随堂通关自测
 
-<QuizCard
-  client:visible
-  category="第08讲 · 质量属性概念辨析"
-  question="在软件工程的质量属性评估中，用来度量系统在利用 CPU 运算能力、内存占用、物理磁盘存储空间以及网络通信带宽方面表现的属性是："
-  options={[
-    "互操作性 (Interoperability)",
-    "灵活性 (Flexibility)",
-    "有效性 / 效率 (Efficiency)",
-    "可靠性 (Reliability)"
-  ]}
-  answer={2}
-  explanation="正确答案是 C。有效性（Efficiency，又称效率或性能）专门指软件系统在完成指定任务时对物理计算资源（CPU、内存、I/O、网络带宽）的利用率与响应消耗表现。"
-/>
-
-<div style="margin-top: 1.5rem;"></div>
-
-<QuizCard
-  client:visible
-  category="第08讲 · 架构折中冲突矩阵"
-  question="根据软件质量属性冲突矩阵 (Trade-off Matrix)，下列哪一对质量属性之间存在最典型的负相关制约（冲突）关系？"
-  options={[
-    "可用性 (Availability) 与 可靠性 (Reliability)",
-    "可维护性 (Maintainability) 与 可测试性 (Testability)",
-    "有效性 / 极致性能 (Efficiency) 与 可移植性 (Portability)",
-    "健壮性 (Robustness) 与 可用性 (Availability)"
-  ]}
-  answer={2}
-  explanation="正确答案是 C。追求极致性能（有效性）往往需要针对特定底层硬件平台深度定制甚至使用特定指令集汇编，这会严重破坏跨平台的抽象分层，导致可移植性暴跌，两者为经典负相关冲突。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="08-quality-attributes" />

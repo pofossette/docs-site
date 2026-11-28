@@ -4,7 +4,7 @@ description: 从中间代码到物理机器码，解密指令选择、基本块�
 ---
 
 import GraphStepVisualizer from '../../../components/interactive/GraphStepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 # 12. 目标代码生成与寄存器分配：终章落地为安
 
@@ -191,30 +191,4 @@ export const coloringSteps = [
 
 ## 5. 核心难点自测与巩固
 
-<QuizCard
-  client:visible
-  category="图着色寄存器分配"
-  question="在 Chaitin-Briggs 图着色算法中，Kempe 简化规则之所以能够安全地将度数 < K 的节点移出图并压栈，其根本数学保证是："
-  options={[
-    "该节点的邻居总数严格少于 K 个，无论周围邻居将来如何着色，最多占掉 K-1 种颜色，必定至少剩下 1 种可用颜色留给它。",
-    "该节点所代表的变量已经被编译器证明为永远为常数 0。",
-    "该节点与其他所有节点在物理内存中共享同一块高速缓存行。",
-    "度数小于 K 的节点不需要分配任何寄存器，直接在编译期被当场删除。"
-  ]}
-  answer={0}
-  explanation="正确！这是 Kempe 简化规则的核心数学定理：对于任何可用颜色数为 K 的图，若节点度数 deg(v) < K，它的邻居数量上限定死了是 K-1；因此无论邻居最终被染成何种颜色，都绝对不可能耗尽 K 种颜色，该节点出栈时必定能够合法染上颜色！"
-/>
-
-<QuizCard
-  client:visible
-  category="寄存器溢出 (Spill)"
-  question="当冲突图中所有剩余节点的度数均 ≥ K 时，Kempe 化简受阻，编译器应当采取什么策略破局？"
-  options={[
-    "基于启发式代价函数（如引用频次 ÷ 度数）挑选一个代价最低的变量标记为 Spill 候选者剥离出图，从而降低邻居度数解除阻塞。",
-    "直接停止编译，要求程序员修改源代码缩减局部变量数量。",
-    "向操作系统发出内核请求，动态将 CPU 的物理通用寄存器扩展至 64 个。",
-    "将所有的冲突边强制删除，让多个活跃变量共享同一寄存器。"
-  ]}
-  answer={0}
-  explanation="正确！当所有度数均 ≥ K 时，出现潜在溢出。编译器必须挑选一个引用最不频繁或度数最高的牺牲品变量（Spill Candidate）将其暂离出图；牺牲该节点后，与其相连的邻居节点的度数立即减 1，从而重新激发出度数 < K 的安全节点，化简流程得以继续运转！"
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="12-codegen" />

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “无论把事情做得多么完美，如果做的是错误的事情，那就是彻底的失败。” —— 彼得·德鲁克
 
@@ -292,28 +292,4 @@ flowchart TD
 
 ## 5. 随堂巩固自测
 
-<QuizCard
-  client:visible
-  question="软件需求通常分为三个层次，即业务需求、用户需求和（ ）"
-  options={[
-    "硬件需求",
-    "功能需求（或软件需求）",
-    "界面需求",
-    "数据库需求"
-  ]}
-  answer={1}
-  explanation="【答案解析】根据软件需求工程经典体系，需求分为三大层次：最高层代表商业目标的业务需求（Business Requirements）、中层代表业务操作的用户需求（User Requirements）、底层代表技术实现的软件/功能需求（Functional Requirements）。"
-/>
-
-<QuizCard
-  client:visible
-  question="IBM 公司的统计结果表明，在需求阶段检查与修复一个错误所需的费用只有编码阶段的（ ）"
-  options={[
-    "1/5",
-    "1/10",
-    "1/20",
-    "1/40"
-  ]}
-  answer={1}
-  explanation="【答案解析】在 IBM 缺陷成本阶梯中，需求阶段修复成本为 1，设计阶段为 5，编码阶段为 10，测试阶段为 20~50，运维阶段为 200。因此需求阶段的花费是编码阶段的 1/10（即 1 ÷ 10 = 0.1）。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="01-intro" />

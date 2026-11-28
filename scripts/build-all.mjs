@@ -137,16 +137,58 @@ const portalHtml = `<!doctype html>
       font-size: 0.8rem;
       color: var(--muted);
     }
+    .hubs {
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+    }
+    .hubs-title {
+      margin: 0 0 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .hubs-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .hub-link:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
       <h1>交互式学习笔记入口</h1>
-      <p>各专题站点按路径独立构建与隔离，拥有独立的目录侧边栏与全文检索。</p>
+      <p>各专题站点按路径独立构建与隔离，拥有独立的目录侧边栏、章节随堂习题与全书交互式答题总库。</p>
     </header>
     <section class="grid">
 ${courseCardsHtml}
+    </section>
+    <section class="hubs" aria-label="交互式习题汇总">
+      <h2 class="hubs-title">全书交互式习题汇总与答题工作台</h2>
+      <div class="hubs-links">
+        <a class="hub-link" href="/compiler/13-quiz-master/">编译原理 · 全书习题汇总 &rarr;</a>
+        <a class="hub-link" href="/se-req/16-quiz-master/">软件需求分析 · 全书习题汇总 &rarr;</a>
+      </div>
     </section>
   </main>
 </body>

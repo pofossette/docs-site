@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 import { Aside } from '@astrojs/starlight/components';
 
 > “当你定制一套昂贵的高级西装时，经验丰富的老裁缝绝不会拿起昂贵的顶级羊绒面料直接下剪刀。他会先用极其廉价的粗棉白坯布剪裁出一套‘样衣（Muslin Prototype）’让你试穿，在你身上用大头针收腰、别袖口、调整领型；只有当试穿完全贴合身形后，他才会胸有成竹地裁剪真正的面料。在需求工程中，原型就是那件消除不可逆风险的‘白坯布试版样衣’。”
@@ -168,32 +168,4 @@ flowchart TD
 
 ## 六、随堂通关自测
 
-<QuizCard
-  client:visible
-  category="第09讲 · 原型核心目的"
-  question="在软件工程需求分析阶段，引入软件原型的 3 个主要目的是：明确并完善需求、研究设计选择方案以及："
-  options={[
-    "为所要开发的系统做市场宣传与招商引资",
-    "完全代替《软件需求规格说明书》(SRS)",
-    "发展为最终系统 (Evolutionary Foundation)",
-    "向客户证明项目已经完成了绝大部分编码工作量"
-  ]}
-  answer={2}
-  explanation="正确答案是 C。原型的三大主要目的为：明确并完善需求、研究设计选择方案、发展为最终系统。原型绝不能完全替代 SRS，更不是为了做市场宣传或虚夸工程进度。"
-/>
-
-<div style="margin-top: 1.5rem;"></div>
-
-<QuizCard
-  client:visible
-  category="第09讲 · 原型分类与选型"
-  question="某研发团队计划重构底层数据库架构，并需要评估自研高并发缓存淘汰算法对极端时延指标的影响。根据原型分类体系，该团队最应该开发一个："
-  options={[
-    "水平原型 (Horizontal Prototype)",
-    "抛弃式水平原型 (Throwaway UI Mockup)",
-    "垂直原型 (Vertical Prototype / 结构化原型)",
-    "纸质草图原型 (Paper Prototype)"
-  ]}
-  answer={2}
-  explanation="正确答案是 C。垂直原型（又称结构化原型）穿透系统的多个层次，专门用来优化核心算法、评估所提议的系统架构或测试关键的定时与吞吐需求。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="09-prototyping" />

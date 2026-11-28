@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “客户并不知道自己想要什么，直到你把做出来的东西摆在他们面前；而即使摆在面前，他们也常常会说：‘这正是我要的，但不是我想要的’。” —— 软件工程经典谚语
 
@@ -261,28 +261,4 @@ flowchart LR
 
 ## 6. 随堂巩固自测
 
-<QuizCard
-  client:visible
-  question="掏钱购买软件产品的用户被称为（ ）"
-  options={[
-    "客户 (Customer)",
-    "最终用户 (End User)",
-    "需求分析员 (Analyst)",
-    "系统操作员 (Operator)"
-  ]}
-  answer={0}
-  explanation="【答案解析】掏钱购买软件产品或定制服务、享有项目直接投资回报的个人或机构称为“客户（Customer）”；每天坐在电脑前实际使用该软件操作各项业务功能的人员则称为“最终用户（End User）”。"
-/>
-
-<QuizCard
-  client:visible
-  question="下列哪一项不属于客户的权利（ ）"
-  options={[
-    "要求需求分析员使用客户的语言进行交流",
-    "要求需求分析员了解客户的业务和目标",
-    "为实现软件重用而对需求做出调整",
-    "对需求成本和可行性进行评估"
-  ]}
-  answer={3}
-  explanation="【答案解析】“对需求成本和可行性进行评估”属于开发团队（需求分析员/技术工程师）的专业职责与权力，客户不具备评估技术可行性的专业能力。客户拥有的是“要求开发团队对成本和可行性做出真实评估”的权利！"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="02-user-view" />

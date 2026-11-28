@@ -1,6 +1,16 @@
 export * from './StepVisualizer';
 export * from './AstVisualizer';
+export * from './quizState';
+export { default as RichText } from './RichText';
+export * from './RichText';
+export { default as QuizCard } from './QuizCard';
 export * from './QuizCard';
+export { default as OpenQuizCard } from './OpenQuizCard';
+export * from './OpenQuizCard';
+export { default as ChapterExercises } from './ChapterExercises';
+export * from './ChapterExercises';
+export { default as QuizWorkbench } from './QuizWorkbench';
+export * from './QuizWorkbench';
 export { default as CytoscapeCanvas } from './CytoscapeCanvas';
 export * from './CytoscapeCanvas';
 export { default as GraphStepVisualizer } from './GraphStepVisualizer';

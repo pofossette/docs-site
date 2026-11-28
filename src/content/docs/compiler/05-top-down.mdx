@@ -4,7 +4,7 @@ description: 从递归下降爆栈直觉到左递归消除、左公因子提取�
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 ## 1. 大侦探的破案之旅：自顶向下核心直觉
 
@@ -349,76 +349,4 @@ export const ll1Steps = [
 
 ## 10. 核心考点与概念自测
 
-<QuizCard
-  client:visible
-  category="LL(1) 填表算法核心法则"
-  question="在构造 LL(1) 预测分析表时，如果非终结符 A 存在产生式 A → ε，该产生式应该被填入分析表 M[A, a] 的哪些列中？"
-  options={[
-    {
-      text: "填入所有 a ∈ FOLLOW(A) 的列中（包括输入界符 $）。",
-      isCorrect: true,
-      explanation: "正确！当 A 推导为空串 ε 时，A 会消失在句型中，此时紧随 A 之后的终结符（即 FOLLOW(A) 中的符号）将直接露出来与输入匹配。"
-    },
-    {
-      text: "填入所有 a ∈ FIRST(A) 的列中。",
-      isCorrect: false,
-      explanation: "错误。FIRST(A) 包含的是 A 直接能推导出的非空终结符开头。产生式 A → ε 本身没有非空前导终结符。"
-    },
-    {
-      text: "填入所有终结符的列中（整行全填）。",
-      isCorrect: false,
-      explanation: "错误。如果整行全填，分析表将发生大面积冲突，直接破坏 LL(1) 文法性质。"
-    },
-    {
-      text: "不填入任何列，遇到空产生式直接忽略。",
-      isCorrect: false,
-      explanation: "错误。若不填入，遇到合法后续字符时分析器将误报语法错误（Syntax Error）。"
-    }
-  ]}
-/>
-
-<QuizCard
-  client:visible
-  category="左递归本质与树形变换"
-  question="在消除文法直接左递归 A → Aα | β 时，引入新符号改写为 A → βA', A' → αA' | ε。这在本质上将什么语法结构转换为了什么？"
-  options={[
-    {
-      text: "将原本的左结合树结构改写为右结合循环结构，确保在递归前必须先匹配消费一个真实的终结符（β）。",
-      isCorrect: true,
-      explanation: "正确！原本 A → Aα 导致语法树无限向左下倾斜，递归下降直接爆栈。改写后先强制执行非左递归项 β 消耗真实输入，再进入 A' 的右递归展开。"
-    },
-    {
-      text: "将上下文无关文法降级为了正则文法（3型文法）。",
-      isCorrect: false,
-      explanation: "错误。文法仍然是上下文无关文法，表达能力未降级。"
-    },
-    {
-      text: "将终结符转换为了非终结符，增加了文法的歧义性。",
-      isCorrect: false,
-      explanation: "错误。改写后的文法与原文法等价，且消除了直接歧义。"
-    }
-  ]}
-/>
-
-<QuizCard
-  client:visible
-  category="LL(1) 冲突判定"
-  question="若构造出的预测分析表中某个单元格 M[A, a] 同时存在两条产生式 A → α 和 A → β，这说明了什么？"
-  options={[
-    {
-      text: "该文法不是 LL(1) 文法，说明面对前瞻符号 a 时分析器产生分支歧义，无法仅凭 1 个向前看符号确定展开动作。",
-      isCorrect: true,
-      explanation: "正确！LL(1) 文法的充要条件是分析表每一个单元格至多一条产生式。单元格存在冲突说明发生了预测分支重叠。"
-    },
-    {
-      text: "说明该文法必定包含二义性，无法用任何 LR 算法解析。",
-      isCorrect: false,
-      explanation: "错误。非 LL(1) 的文法完全可能是无二义性的，并且很可能可以被更强大的 LR(1) 或 LALR(1) 分析器解析。"
-    },
-    {
-      text: "说明词法分析器输出的 Token 格式有误。",
-      isCorrect: false,
-      explanation: "错误。分析表构造纯粹取决于文法定义本身，与具体的 Token 输入流无关。"
-    }
-  ]}
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="05-top-down" />

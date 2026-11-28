@@ -4,7 +4,7 @@ description: 从机器码到高级语言，剖析出版整书 vs 同传翻译的
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 # 01. 引子与直觉建立：为什么需要编译器？
 
@@ -205,19 +205,7 @@ flowchart LR
 
 ## 概念巩固自测
 
-<QuizCard
-  client:visible
-  category="核心概念自测"
-  question="关于提前编译（AOT）与即时编译（JIT）的权衡，下列哪一项陈述是真正准确的？"
-  options={[
-    "JIT 编译器在所有场景下的整体执行性能必然低于 AOT 编译器，因为 JIT 占用了运行时的 CPU 和内存来进行动态编译。",
-    "现代 JIT 能够基于运行时实际收集到的类型与分支偏好（Profile）进行激进的推测性内联优化，在某些高度多态的动态代码段上甚至可能超越无特征采样的通用 AOT 编译代码。",
-    "AOT 编译产生的二进制文件具有完全的机器架构通用性，在 x86 机器上编译的 ELF 二进制文件无需修改即可在 ARM64 处理器上直接运行。",
-    "解释型语言完全不包含任何编译行为，解释器直接把由字符组成的文本文件送入 CPU 的运算器（ALU）进行物理高低电平运算。"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：现代 JIT（如 Java HotSpot C2、V8 TurboFan）能够获取运行时真实的分支概率和类层次数据，进行激进的投机内联（Speculative Inlining）。若猜想成立则消除间接跳转，若猜想失效则通过反优化安全退回。选项 A 忽视了运行时 Profile 带来的超线性收益；选项 C 中 AOT 生成的是物理机器指令，与 CPU 架构强绑定；选项 D 中 CPU 无法直接读懂源码字符，解释器仍需内部解析或解释字节码。"
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="01-intro" />
 
 ---
 

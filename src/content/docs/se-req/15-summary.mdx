@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import CytoscapeCanvas from '../../../components/interactive/CytoscapeCanvas';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “在泥瓦匠眼里，世界只有一块块砖石与砂浆；而在建筑总营造师眼里，胸中藏有山河丘壑、承重骨架与百年防洪体系。没有正确的软件需求，再敏捷的开发也只是在错误的道路上狂奔。”
 
@@ -185,35 +185,7 @@ flowchart TD
 
 ## 课程终极自测与通关演练
 
-<QuizCard
-  client:visible
-  category="综合体系归属考查"
-  question="软件需求工程（RE）被科学划分为‘需求开发’与‘需求管理’两大领域。下列各项工程实践中，完全属于‘需求开发’范畴的一组是："
-  options={[
-    "绘制数据流图 (DFD)、编制需求跟踪矩阵 (RTM)、成立变更控制委员会 (CCB)",
-    "绘制系统关联图、建立决策表消除二义性、组织正式同行评审会 (Inspection)",
-    "确定需求版本基线、定义需求状态有限状态机、执行 13 项变更影响分析",
-    "向客户索取变更申请单、统计已验证需求燃尽百分比、实施正向与逆向跟踪"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：需求开发（RD）包括需求获取、需求分析、需求规格说明和需求验证四大阶段。关联图与决策表属于需求分析建模，正式评审会属于需求验证，全部属于‘需求开发’范畴。选项 A、C、D 中的 RTM、CCB、基线管理、状态机跟踪、影响分析均属于‘需求管理’（RM）范畴。"
-/>
-
----
-
-<QuizCard
-  client:visible
-  category="黄金工程定律真题"
-  question="关于软件需求工程中的核心原则与工程避坑指南，下列哪一项陈述是真正符合规范的最佳工程实践？"
-  options={[
-    "为了节约项目研发预算，可以将用于验证 UI 交互的抛弃式水平原型（Throwaway Prototype）代码直接作为核心架构打包上线",
-    "软件的各项质量属性（如安全性、高性能、可移植性）之间完全相辅相成，优秀的系统分析师应当追求所有质量属性全部达到最高指标",
-    "需求变更既不可避免也是软件进化的动力；基线确立之后绝非石碑死锁，而是进入受控变更阶段，必须经由 CCB 审定",
-    "在正式审查会议（Inspection Meeting）上，发现逻辑漏洞时作者应当当场与架构师在白板上编写算法并推演解决方案"
-  ]}
-  answer={2}
-  explanation="选项 C 正确：基线（Baseline）标志着需求从自由探讨期进入受控管理期，变更必须依规由 CCB 与影响分析审定，绝非不可修改。选项 A 严重违背抛弃式原型工程原则，抛弃式代码硬上线是维护灾难；选项 B 忽视了质量属性之间的天然冲突与折中权衡；选项 D 违背了审查会议‘只找缺陷、严禁现场讨论解决方案’的高压纪律红线。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="15-summary" />
 
 ---
 

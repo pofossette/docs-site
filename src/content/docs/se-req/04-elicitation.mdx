@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “用户经常告诉你他们需要一匹更快的马，但他们真正需要的是更快地到达目的地。” —— 亨利·福特
 
@@ -239,28 +239,4 @@ export const elicitationSteps = [
 
 ## 6. 随堂巩固自测
 
-<QuizCard
-  client:visible
-  question="需求开发计划的任务是确定需求开发实施步骤，给出收集需求活动的（ ）"
-  options={[
-    "安排和进度",
-    "范围和成本",
-    "人员和内容",
-    "目标和范围"
-  ]}
-  answer={0}
-  explanation="【答案解析】需求开发计划的主要任务是确定需求工程在项目中的具体实施步骤与里程碑，明确给出收集需求各项活动的“安排和进度（Schedule & Arrangement）”，确保调研工作有序推进。"
-/>
-
-<QuizCard
-  client:visible
-  question="下列哪一个不属于软件需求获取的典型来源（ ）"
-  options={[
-    "直接和间接使用软件系统的最终用户",
-    "市场竞品调研报告与用户问卷调查数据",
-    "已开发出的和待开发的同类软件系统技术文档",
-    "开发人员提供的程序源代码实现"
-  ]}
-  answer={3}
-  explanation="【答案解析】需求获取的典型来源包括：各类现实用户、市场调查、现有同类业务系统的业务文档与组织规章等。开发人员提供的程序代码是软件构造的下游产物，属于技术实现细节，绝不是需求的源头。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="04-elicitation" />

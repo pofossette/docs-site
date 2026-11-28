@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import CytoscapeCanvas from '../../../components/interactive/CytoscapeCanvas';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “定义问题的边界，往往比解决问题本身更需要洞察力。” —— 爱因斯坦
 
@@ -162,28 +162,4 @@ $$
 
 ## 7. 随堂巩固自测
 
-<QuizCard
-  client:visible
-  question="需求分析的基本任务就是对已收集到的需求信息进行（ ）"
-  options={[
-    "提炼、分析和审查",
-    "编辑、修改和添加",
-    "排序、优化和删除",
-    "管理、控制和验证"
-  ]}
-  answer={0}
-  explanation="【答案解析】需求分析的基本任务是对前期收集获取到的散乱需求信息进行“提炼、分析和审查（Refinement, Analysis, and Review）”，从而建立系统的逻辑模型并消除歧义与冲突。"
-/>
-
-<QuizCard
-  client:visible
-  question="关联图是按结构化分析所形成，它属于下列哪一个图的最高抽象层（ ）"
-  options={[
-    "数据流图 (DFD)",
-    "状态转换图 (STD)",
-    "实体关系图 (ERD)",
-    "对话图 (DD)"
-  ]}
-  answer={0}
-  explanation="【答案解析】系统关联图（Context Diagram）是数据流图（Data Flow Diagram, DFD）的顶层图（0层DFD），代表整个系统的数据流最高抽象层，将系统视为单个加工过程，展现系统与外部实体间的信息与物质流动。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="05-analysis-boundary" />

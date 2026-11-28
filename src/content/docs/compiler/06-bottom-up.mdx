@@ -5,7 +5,7 @@ description: 揭秘工业界编译利器 LR 分析法：移进与归约、句柄
 
 import GraphStepVisualizer from '../../../components/interactive/GraphStepVisualizer';
 import StepVisualizer from '../../../components/interactive/StepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 ## 1. 工业界的王牌选择：自底向上分析哲学
 
@@ -340,71 +340,4 @@ export const lrDualStackSteps = [
 
 ## 9. 核心考点与概念自测
 
-<QuizCard
-  client:visible
-  category="SLR(1) 冲突消解机制"
-  question="SLR(1) 分析器在某个项目集状态中面临归约项目 A → α· 时，根据什么条件决定是否执行归约？"
-  options={[
-    {
-      text: "仅当当前下一个输入符号 a 属于 FOLLOW(A) 时，才执行归约动作。",
-      isCorrect: true,
-      explanation: "正确！SLR(1) 的思想是在归约时借用非终结符 A 的全局 FOLLOW 集进行 1 位向前看过滤，从而消解非 FOLLOW 集符号的移进-归约冲突。"
-    },
-    {
-      text: "仅当当前下一个输入符号 a 属于 FIRST(α) 时，才执行归约动作。",
-      isCorrect: false,
-      explanation: "错误。α 已经在栈内完全匹配，后续符号属于句柄之后可能出现的符号，应查看 FOLLOW(A)。"
-    },
-    {
-      text: "无需任何条件，只要圆点在末尾就强制执行归约。",
-      isCorrect: false,
-      explanation: "错误。那是 LR(0) 的盲目归约行为，极易发生移进-归约冲突。"
-    }
-  ]}
-/>
-
-<QuizCard
-  client:visible
-  category="LALR(1) 合并同心项定理"
-  question="把一个原本无冲突的规范 LR(1) 分析表合并同心项得到 LALR(1) 分析表时，理论上绝对不可能产生什么新的冲突？"
-  options={[
-    {
-      text: "绝不可能产生新的“移进-归约”冲突。",
-      isCorrect: true,
-      explanation: "正确！移进动作仅由产生式右侧圆点后的终结符决定，同心项的核心产生式完全一致，移进目标在合并前就完全相同，绝不会凭空多出移进分支。"
-    },
-    {
-      text: "绝不可能产生新的“归约-归约”冲突。",
-      isCorrect: false,
-      explanation: "错误。不同上下文下的归约项合并后，展望符集合取并集，可能导致同一输入符号被多个产生式归约捕获，产生归约-归约冲突！"
-    },
-    {
-      text: "绝不会产生任何冲突，LALR(1) 表达能力与 LR(1) 绝对等价。",
-      isCorrect: false,
-      explanation: "错误。LALR(1) 的表达能力严格介于 SLR(1) 与 LR(1) 之间，可能因合并同心项诱发归约-归约冲突。"
-    }
-  ]}
-/>
-
-<QuizCard
-  client:visible
-  category="悬空 Else 冲突化解"
-  question="在语法分析生成器（如 Bison/Yacc）中，当遇到著名的悬空 else 导致的移进-归约冲突时，默认采用什么策略，对应什么语义？"
-  options={[
-    {
-      text: "采用“移进优先”策略，将 else 绑定到最近的未配对 if 上。",
-      isCorrect: true,
-      explanation: "正确！移进优先使分析器继续将 else 压入内层 if 的子树中，符合几乎所有现代编程语言的设计规范。"
-    },
-    {
-      text: "采用“归约优先”策略，将 else 强制绑定到最外层 if 上。",
-      isCorrect: false,
-      explanation: "错误。归约优先会导致内层提前闭合，使 else 意外绑定到外层，违背了就近配对原则。"
-    },
-    {
-      text: "直接报错停止编译，要求程序员必须加花括号才能编译通过。",
-      isCorrect: false,
-      explanation: "错误。Bison 会报出一个 warning，但默认按移进优先成功生成分析表。"
-    }
-  ]}
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="06-bottom-up" />

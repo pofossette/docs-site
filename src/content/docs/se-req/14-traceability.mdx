@@ -6,7 +6,7 @@ sidebar:
 ---
 
 import CytoscapeCanvas from '../../../components/interactive/CytoscapeCanvas';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 > “需求跟踪能力，就像是给软件工程数以万计的制品刻上激光追溯码。让每一行代码都师出有名，让每一项需求都落地有声。”
 
@@ -167,35 +167,7 @@ export const rtmNetworkElements = {
 
 ## 概念巩固与自测
 
-<QuizCard
-  client:visible
-  category="核心考点辨析"
-  question="在利用需求跟踪能力矩阵（RTM）进行反向回溯审计时，软件开发团队发现了一个孤立的设计元素。该元素在矩阵中找不到任何对应的需求出处，但经业务专家仔细确认，其确实代表了一项非常有价值的正当业务功能。这种情况说明了什么？"
-  options={[
-    "该设计元素属于违规镀金代码，必须立刻从系统中强制删除",
-    "需求规格说明书（SRS）在前期需求开发中漏掉了一项正规需求",
-    "系统架构设计存在过度设计，违反了单一职责原则",
-    "在需求跟踪能力矩阵中无需建立架构设计元素与用户需求之间的追溯链"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：教材与考研真题经典结论：若一个孤立的设计元素无法回溯到需求，但其表明一个正当的功能，则说明‘需求规格说明书漏掉了一项需求’。开发团队应及时启动需求补遗与变更流程，将该需求正式编入 SRS 文档并补齐跟踪关系。若该功能不正当，才属于无用的镀金代码（选项 A）。"
-/>
-
----
-
-<QuizCard
-  client:visible
-  category="工程体系归属"
-  question="在软件项目执行中途，一位新加入的项目指导委员会委员要求全面更新当前所有可交付成果的状态，并明确团队是如何持续跟踪每个交付物的。此时项目经理最应当调阅并呈报的核心工程文档是："
-  options={[
-    "工作分解结构 (WBS 字典)",
-    "需求跟踪矩阵 (Requirements Traceability Matrix, RTM)",
-    "团队成员职责分配矩阵 (RACI 矩阵)",
-    "项目关键路径单代号网络图 (PDM)"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：需求跟踪矩阵（RTM）用于建立需求与后续交付物（设计、代码、测试用例、验收报告）之间的对应联系链，能够直观展示每个交付物来源于哪条需求、当前处于何种实现与验证状态。选项 A 偏向工作包分解；选项 C 偏向人员职责；选项 D 偏向进度工期逻辑。"
-/>
+<ChapterExercises client:visible course="se-req" chapterSlug="14-traceability" />
 
 ---
 

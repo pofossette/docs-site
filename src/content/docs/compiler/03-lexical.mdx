@@ -4,7 +4,7 @@ description: 掌握 Token 二元组表示，深入 Thompson 构造法、ε-闭�
 ---
 
 import GraphStepVisualizer from '../../../components/interactive/GraphStepVisualizer';
-import QuizCard from '../../../components/interactive/QuizCard';
+import ChapterExercises from '../../../components/interactive/ChapterExercises';
 
 # 03. 词法分析：从字符流到单词 Token
 
@@ -264,19 +264,7 @@ Hopcroft 划分算法采用**等价类划分法**：
 
 ## 概念巩固自测
 
-<QuizCard
-  client:visible
-  category="词法状态机自测"
-  question="关于 Thompson 算法、子集构造法与 Hopcroft DFA 最小化算法，下列哪一项叙述是正确的？"
-  options={[
-    "由 Thompson 算法直接生成的 NFA 无法包含任何 ε 转移弧，因为计算机状态机无法执行零步跳转。",
-    "在子集构造法中，如果某个状态子集 I 中至少包含一个 NFA 的接受状态（终态），那么在生成的 DFA 中，该子集对应的状态也必然是 DFA 的接受状态（终态）。",
-    "Hopcroft 划分算法在进行初始划分时，是将所有状态按照其能够接受的输入字符数目划分为不同集合。",
-    "经过 Hopcroft 最小化后的最简 DFA，其状态转移表在任何输入字符下都不可能存在指向自身的状态自环。"
-  ]}
-  answer={1}
-  explanation="选项 B 正确：子集构造法的核心原理就是“状态叠加”。只要该子集内哪怕有一个 NFA 路径抵达了终态（如包含状态 9 的集合 D），就表明当前读入的输入前缀满足了正则语言的匹配条件，因此该 DFA 状态必须标记为终态。选项 A 错误，Thompson 算法大量使用 ε 弧进行选择与闭包连接；选项 C 错误，初始划分仅根据是否为终态划分为非终态组和终态组；选项 D 错误，最简 DFA 依然可以包含自环（例如 AC 吃 b 跳回 AC）。"
-/>
+<ChapterExercises client:visible course="compiler" chapterSlug="03-lexical" />
 
 ---
 
