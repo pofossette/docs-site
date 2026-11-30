@@ -137,6 +137,30 @@ export const QuizSyncPanel: React.FC<QuizSyncPanelProps> = ({ controller }) => {
             }
           }}
         >
+          <button
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              setNotice(null);
+              setAuthError(null);
+              try {
+                await controller.signInWithGitHub();
+              } catch (cause) {
+                setAuthError(cause instanceof Error ? cause.message : 'GitHub 登录失败');
+                setBusy(false);
+              }
+            }}
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[var(--vz-border)] bg-[var(--vz-surface)] px-3 py-2 text-xs font-semibold text-[var(--vz-ink)] hover:border-[var(--vz-border-strong)] disabled:opacity-50 sm:col-span-3"
+          >
+            {busy ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <LogIn className="h-4 w-4" />}
+            使用 GitHub 登录
+          </button>
+          <div className="flex items-center gap-2 text-[10px] text-[var(--vz-ink-subtle)] sm:col-span-3">
+            <span className="h-px flex-1 bg-[var(--vz-border)]" />
+            <span>或使用邮箱</span>
+            <span className="h-px flex-1 bg-[var(--vz-border)]" />
+          </div>
           <input
             type="email"
             required

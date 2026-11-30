@@ -45,6 +45,7 @@ export interface QuizProgressController {
   resetProgress: () => Promise<boolean>;
   syncNow: (userId?: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
+  signInWithGitHub: () => Promise<void>;
   signUp: (email: string, password: string) => Promise<boolean>;
   signOut: () => Promise<void>;
 }
@@ -220,6 +221,17 @@ export function useQuizProgress(course: CourseId): QuizProgressController {
     if (signInError) throw new Error(signInError.message);
   }, []);
 
+  const signInWithGitHub = useCallback(async () => {
+    if (!supabase) throw new Error('云同步尚未配置');
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
+      provider: 'github',
+      options: {
+        redirectTo: `${window.location.origin}${window.location.pathname}`,
+      },
+    });
+    if (oauthError) throw new Error(oauthError.message);
+  }, []);
+
   const signUp = useCallback(async (email: string, password: string) => {
     if (!supabase) throw new Error('云同步尚未配置');
     const { data, error: signUpError } = await supabase.auth.signUp({
@@ -250,6 +262,7 @@ export function useQuizProgress(course: CourseId): QuizProgressController {
     resetProgress,
     syncNow,
     signIn,
+    signInWithGitHub,
     signUp,
     signOut,
   };
