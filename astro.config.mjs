@@ -55,6 +55,10 @@ export default defineConfig({
         'katex/dist/katex.min.css',
         './src/styles/custom.css',
       ],
+      components: {
+        Header: './src/components/Header.astro',
+        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
+      },
       sidebar: [
         { label: '课程导览与知识图谱', slug: 'index' },
         {

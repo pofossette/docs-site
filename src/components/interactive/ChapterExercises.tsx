@@ -20,7 +20,6 @@ import {
 } from './quizState';
 import { QuizCard, type QuizCardStatusChange } from './QuizCard';
 import { OpenQuizCard } from './OpenQuizCard';
-import { QuizSyncPanel } from './QuizSyncPanel';
 import { useQuizProgress } from './useQuizProgress';
 
 export interface ChapterExercisesProps {
@@ -167,8 +166,6 @@ export const ChapterExercises: React.FC<ChapterExercisesProps> = ({
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
-
-        <QuizSyncPanel controller={quizProgress} />
 
         {/* Hairline Progress Bar */}
         <div className="w-full h-1.5 rounded-full bg-[var(--vz-surface-muted)] overflow-hidden">

@@ -37,7 +37,6 @@ import {
 } from './quizState';
 import { QuizCard, type QuizCardStatusChange } from './QuizCard';
 import { OpenQuizCard } from './OpenQuizCard';
-import { QuizSyncPanel } from './QuizSyncPanel';
 import { useQuizProgress } from './useQuizProgress';
 
 export interface QuizWorkbenchProps {
@@ -484,8 +483,6 @@ export const QuizWorkbench: React.FC<QuizWorkbenchProps> = ({ course }) => {
             )}
           </div>
         </div>
-
-        <QuizSyncPanel controller={quizProgress} />
 
         {/* 4 Metric Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
