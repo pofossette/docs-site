@@ -1,6 +1,10 @@
 export * from './StepVisualizer';
 export * from './AstVisualizer';
 export * from './quizState';
+export * from './quizCloud';
+export * from './useQuizProgress';
+export { default as QuizSyncPanel } from './QuizSyncPanel';
+export * from './QuizSyncPanel';
 export { default as RichText } from './RichText';
 export * from './RichText';
 export { default as QuizCard } from './QuizCard';

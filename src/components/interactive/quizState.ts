@@ -50,6 +50,29 @@ export function getStorageKey(course: CourseId): string {
   return `cqu-course-quiz-v1:${course}`;
 }
 
+export function getScopedStorageKey(course: CourseId, userId?: string | null): string {
+  return `cqu-course-quiz-v2:${userId ? encodeURIComponent(userId) : 'anon'}:${course}`;
+}
+
+function getLegacyClaimKey(course: CourseId): string {
+  return `cqu-course-quiz-v2:legacy-owner:${course}`;
+}
+
+export function mergeCourseProgress(
+  ...maps: readonly CourseProgressMap[]
+): CourseProgressMap {
+  const merged: CourseProgressMap = {};
+  for (const map of maps) {
+    for (const [questionId, entry] of Object.entries(map)) {
+      const current = merged[questionId];
+      if (!current || entry.updatedAt >= current.updatedAt) {
+        merged[questionId] = entry;
+      }
+    }
+  }
+  return merged;
+}
+
 export function normalizeSelection(indices: readonly number[]): number[] {
   const unique = new Set<number>();
   for (const idx of indices) {
@@ -225,7 +248,7 @@ export function computeCourseStats(
   };
 }
 
-function isValidProgressEntry(val: unknown): val is QuestionProgress {
+export function isValidProgressEntry(val: unknown): val is QuestionProgress {
   if (!val || typeof val !== 'object' || Array.isArray(val)) return false;
   const obj = val as Record<string, unknown>;
   if (obj.kind === 'open') {
@@ -247,47 +270,96 @@ function isValidProgressEntry(val: unknown): val is QuestionProgress {
   return false;
 }
 
-export function loadCourseProgress(course: CourseId): CourseProgressMap {
-  if (typeof window === 'undefined' || !window.localStorage) {
-    return {};
+function sanitizeProgressMap(value: unknown): CourseProgressMap {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  const sanitized: CourseProgressMap = {};
+  for (const [id, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (isValidProgressEntry(entry)) sanitized[id] = entry;
   }
+  return sanitized;
+}
+
+function readProgressKey(key: string): CourseProgressMap {
+  if (typeof window === 'undefined' || !window.localStorage) return {};
   try {
-    const raw = window.localStorage.getItem(getStorageKey(course));
-    if (!raw) return {};
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      return {};
-    }
-    const sanitized: CourseProgressMap = {};
-    for (const [id, entry] of Object.entries(parsed as Record<string, unknown>)) {
-      if (isValidProgressEntry(entry)) {
-        sanitized[id] = entry;
-      }
-    }
-    return sanitized;
+    const raw = window.localStorage.getItem(key);
+    return raw ? sanitizeProgressMap(JSON.parse(raw)) : {};
   } catch {
     return {};
   }
 }
 
-export function saveCourseProgress(course: CourseId, map: CourseProgressMap): boolean {
-  if (typeof window === 'undefined' || !window.localStorage) {
-    return false;
-  }
+function writeProgressKey(key: string, map: CourseProgressMap): boolean {
+  if (typeof window === 'undefined' || !window.localStorage) return false;
   try {
-    window.localStorage.setItem(getStorageKey(course), JSON.stringify(map));
+    window.localStorage.setItem(key, JSON.stringify(map));
     return true;
   } catch {
     return false;
   }
 }
 
-export function clearCourseProgress(course: CourseId): boolean {
-  if (typeof window === 'undefined' || !window.localStorage) {
-    return false;
-  }
+function getLegacyOwner(course: CourseId): string | null {
+  if (typeof window === 'undefined' || !window.localStorage) return null;
   try {
-    window.localStorage.removeItem(getStorageKey(course));
+    return window.localStorage.getItem(getLegacyClaimKey(course));
+  } catch {
+    return null;
+  }
+}
+
+export function loadCourseProgress(
+  course: CourseId,
+  userId?: string | null
+): CourseProgressMap {
+  const scoped = readProgressKey(getScopedStorageKey(course, userId));
+  if (userId || getLegacyOwner(course)) return scoped;
+
+  const legacy = readProgressKey(getStorageKey(course));
+  if (Object.keys(legacy).length === 0) return scoped;
+  const recovered = mergeCourseProgress(legacy, scoped);
+  writeProgressKey(getScopedStorageKey(course), recovered);
+  return recovered;
+}
+
+export function migrateLegacyProgressToUser(
+  course: CourseId,
+  userId: string
+): CourseProgressMap {
+  const current = readProgressKey(getScopedStorageKey(course, userId));
+  if (getLegacyOwner(course)) return current;
+
+  const legacy = readProgressKey(getStorageKey(course));
+  const anonymous = readProgressKey(getScopedStorageKey(course));
+  const recovered = mergeCourseProgress(legacy, anonymous, current);
+  if (!writeProgressKey(getScopedStorageKey(course, userId), recovered)) {
+    return current;
+  }
+
+  try {
+    window.localStorage.setItem(getLegacyClaimKey(course), userId);
+    window.localStorage.removeItem(getScopedStorageKey(course));
+  } catch {
+    // The per-user copy and untouched v1 backup still preserve the records.
+  }
+  return recovered;
+}
+
+export function saveCourseProgress(
+  course: CourseId,
+  map: CourseProgressMap,
+  userId?: string | null
+): boolean {
+  return writeProgressKey(getScopedStorageKey(course, userId), map);
+}
+
+export function clearCourseProgress(
+  course: CourseId,
+  userId?: string | null
+): boolean {
+  if (typeof window === 'undefined' || !window.localStorage) return false;
+  try {
+    window.localStorage.removeItem(getScopedStorageKey(course, userId));
     return true;
   } catch {
     return false;
@@ -299,12 +371,10 @@ export function updateObjectiveProgressEntry(
   questionId: string,
   kind: 'single' | 'multi',
   res: { selected: number[]; submitted: boolean; isCorrect: boolean },
-  currentMap?: CourseProgressMap
+  currentMap?: CourseProgressMap,
+  userId?: string | null
 ): CourseProgressMap {
-  const base =
-    typeof window !== 'undefined' && window.localStorage
-      ? loadCourseProgress(course)
-      : { ...(currentMap ?? {}) };
+  const base = currentMap ? { ...currentMap } : loadCourseProgress(course, userId);
   const next: CourseProgressMap = {
     ...base,
     [questionId]: {
@@ -315,7 +385,7 @@ export function updateObjectiveProgressEntry(
       updatedAt: Date.now(),
     } satisfies ObjectiveProgress,
   };
-  saveCourseProgress(course, next);
+  saveCourseProgress(course, next, userId);
   return next;
 }
 
@@ -323,12 +393,10 @@ export function updateOpenProgressEntry(
   course: CourseId,
   questionId: string,
   nextOpen: OpenProgress,
-  currentMap?: CourseProgressMap
+  currentMap?: CourseProgressMap,
+  userId?: string | null
 ): CourseProgressMap {
-  const base =
-    typeof window !== 'undefined' && window.localStorage
-      ? loadCourseProgress(course)
-      : { ...(currentMap ?? {}) };
+  const base = currentMap ? { ...currentMap } : loadCourseProgress(course, userId);
   const next: CourseProgressMap = {
     ...base,
     [questionId]: {
@@ -337,7 +405,7 @@ export function updateOpenProgressEntry(
       updatedAt: Date.now(),
     },
   };
-  saveCourseProgress(course, next);
+  saveCourseProgress(course, next, userId);
   return next;
 }
 

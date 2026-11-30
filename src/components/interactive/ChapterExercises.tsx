@@ -10,24 +10,18 @@ import {
   ChevronsDownUp,
   ChevronsUpDown,
 } from 'lucide-react';
-import type {
-  CourseId,
-  CourseProgressMap,
-  OpenProgress,
-  QuizQuestion,
-} from '../../types/quiz';
+import type { CourseId, OpenProgress, QuizQuestion } from '../../types/quiz';
 import { getChapterQuestions } from '../../data/index';
 import {
   computeCourseStats,
   getKindLabel,
   getQuestionStatus,
-  loadCourseProgress,
   summarizeQuestionStem,
-  updateObjectiveProgressEntry,
-  updateOpenProgressEntry,
 } from './quizState';
 import { QuizCard, type QuizCardStatusChange } from './QuizCard';
 import { OpenQuizCard } from './OpenQuizCard';
+import { QuizSyncPanel } from './QuizSyncPanel';
+import { useQuizProgress } from './useQuizProgress';
 
 export interface ChapterExercisesProps {
   course: CourseId;
@@ -47,16 +41,12 @@ export const ChapterExercises: React.FC<ChapterExercisesProps> = ({
     [course, chapterSlug]
   );
 
-  const [progress, setProgress] = useState<CourseProgressMap>({});
+  const quizProgress = useQuizProgress(course);
+  const { progress } = quizProgress;
   const [activeTab, setActiveTab] = useState<ChapterTab>('all');
   const [expandedMap, setExpandedMap] = useState<Record<string, boolean>>(() =>
     chapterQuestions[0] ? { [chapterQuestions[0].id]: true } : {}
   );
-
-  // Hydrate progress on client only (SSR-safe)
-  useEffect(() => {
-    setProgress(loadCourseProgress(course));
-  }, [course]);
 
   const resolvedHubHref = useMemo(() => {
     if (quizHubHref) return quizHubHref;
@@ -114,20 +104,16 @@ export const ChapterExercises: React.FC<ChapterExercisesProps> = ({
   const handleObjectiveChange = useCallback(
     (q: QuizQuestion, res: QuizCardStatusChange) => {
       if (q.kind === 'open') return;
-      setProgress((prev) =>
-        updateObjectiveProgressEntry(course, q.id, q.kind, res, prev)
-      );
+      quizProgress.updateObjective(q.id, q.kind, res);
     },
-    [course]
+    [quizProgress.updateObjective]
   );
 
   const handleOpenChange = useCallback(
     (q: QuizQuestion, nextOpen: OpenProgress) => {
-      setProgress((prev) =>
-        updateOpenProgressEntry(course, q.id, nextOpen, prev)
-      );
+      quizProgress.updateOpen(q.id, nextOpen);
     },
-    [course]
+    [quizProgress.updateOpen]
   );
 
   if (chapterQuestions.length === 0) {
@@ -181,6 +167,8 @@ export const ChapterExercises: React.FC<ChapterExercisesProps> = ({
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
+
+        <QuizSyncPanel controller={quizProgress} />
 
         {/* Hairline Progress Bar */}
         <div className="w-full h-1.5 rounded-full bg-[var(--vz-surface-muted)] overflow-hidden">

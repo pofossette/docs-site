@@ -21,7 +21,6 @@ import {
 } from 'lucide-react';
 import type {
   CourseId,
-  CourseProgressMap,
   OpenProgress,
   QuestionKind,
   QuizFilterState,
@@ -30,18 +29,16 @@ import type {
 } from '../../types/quiz';
 import { COURSE_CHAPTER_META, getCourseQuestions } from '../../data/index';
 import {
-  clearCourseProgress,
   computeCourseStats,
   filterQuestions,
   getQuestionStatus,
-  loadCourseProgress,
   shuffleQuestions,
   summarizeQuestionStem,
-  updateObjectiveProgressEntry,
-  updateOpenProgressEntry,
 } from './quizState';
 import { QuizCard, type QuizCardStatusChange } from './QuizCard';
 import { OpenQuizCard } from './OpenQuizCard';
+import { QuizSyncPanel } from './QuizSyncPanel';
+import { useQuizProgress } from './useQuizProgress';
 
 export interface QuizWorkbenchProps {
   course: CourseId;
@@ -62,7 +59,8 @@ export const QuizWorkbench: React.FC<QuizWorkbenchProps> = ({ course }) => {
   const allQuestions = useMemo(() => getCourseQuestions(course), [course]);
   const chapters = useMemo(() => COURSE_CHAPTER_META[course] ?? [], [course]);
 
-  const [progress, setProgress] = useState<CourseProgressMap>({});
+  const quizProgress = useQuizProgress(course);
+  const { progress } = quizProgress;
   const [filters, setFilters] = useState<QuizFilterState>(DEFAULT_FILTERS);
   const [mode, setMode] = useState<WorkbenchMode>('quiz');
   const [confirmReset, setConfirmReset] = useState(false);
@@ -83,9 +81,8 @@ export const QuizWorkbench: React.FC<QuizWorkbenchProps> = ({ course }) => {
   // Retain questions answered/modified in current status-filtered view so cards don't vanish mid-read
   const [retainedIds, setRetainedIds] = useState<Set<string>>(() => new Set());
 
-  // Hydrate progress & initial URL query params on client mount
+  // Hydrate initial URL query params on client mount
   useEffect(() => {
-    setProgress(loadCourseProgress(course));
     if (typeof window === 'undefined') return;
     try {
       const params = new URLSearchParams(window.location.search);
@@ -322,11 +319,9 @@ export const QuizWorkbench: React.FC<QuizWorkbenchProps> = ({ course }) => {
           return next;
         });
       }
-      setProgress((prev) =>
-        updateObjectiveProgressEntry(course, q.id, q.kind, res, prev)
-      );
+      quizProgress.updateObjective(q.id, q.kind, res);
     },
-    [course]
+    [quizProgress.updateObjective]
   );
 
   const handleOpenChange = useCallback(
@@ -337,19 +332,17 @@ export const QuizWorkbench: React.FC<QuizWorkbenchProps> = ({ course }) => {
         next.add(q.id);
         return next;
       });
-      setProgress((prev) =>
-        updateOpenProgressEntry(course, q.id, nextOpen, prev)
-      );
+      quizProgress.updateOpen(q.id, nextOpen);
     },
-    [course]
+    [quizProgress.updateOpen]
   );
 
-  const handleResetProgress = useCallback(() => {
-    clearCourseProgress(course);
-    setProgress({});
-    setRetainedIds(new Set());
-    setConfirmReset(false);
-  }, [course]);
+  const handleResetProgress = useCallback(async () => {
+    if (await quizProgress.resetProgress()) {
+      setRetainedIds(new Set());
+      setConfirmReset(false);
+    }
+  }, [quizProgress.resetProgress]);
 
   const hasActiveFilters =
     filters.chapterSlug !== 'all' ||
@@ -433,7 +426,7 @@ export const QuizWorkbench: React.FC<QuizWorkbenchProps> = ({ course }) => {
               交互式全量刷题与复习工作台
             </h3>
             <p className="m-0 text-xs text-[var(--vz-ink-muted)]">
-              支持单选 / 多选 / 三段式开放思考题，作答状态与草稿实时保存于本地浏览器。
+              支持单选 / 多选 / 三段式开放思考题，作答状态与草稿自动保存，登录后可跨设备同步。
             </p>
           </div>
 
@@ -491,6 +484,8 @@ export const QuizWorkbench: React.FC<QuizWorkbenchProps> = ({ course }) => {
             )}
           </div>
         </div>
+
+        <QuizSyncPanel controller={quizProgress} />
 
         {/* 4 Metric Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">

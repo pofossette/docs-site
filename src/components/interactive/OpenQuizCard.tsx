@@ -220,7 +220,7 @@ export const OpenQuizCard: React.FC<OpenQuizCardProps> = ({
                 htmlFor={`draft-${question.id}`}
                 className="text-xs font-medium text-[var(--vz-ink-muted)]"
               >
-                个人思考草稿（本地自动保存）
+                个人思考草稿（自动保存，登录后同步）
               </label>
               {draft.trim().length > 0 && (
                 <span className="text-[11px] font-mono text-[var(--vz-ink-subtle)]">

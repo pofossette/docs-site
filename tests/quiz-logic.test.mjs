@@ -468,3 +468,87 @@ test('updateObjectiveProgressEntry, updateOpenProgressEntry, getKindLabel, and s
     }
   }
 });
+
+
+test('legacy v1 progress is recovered, claimed once, and preserved after login migration', () => {
+  const {
+    getStorageKey,
+    getScopedStorageKey,
+    loadCourseProgress,
+    migrateLegacyProgressToUser,
+    clearCourseProgress,
+  } = quizState;
+  const originalWindow = globalThis.window;
+  try {
+    const store = new Map();
+    globalThis.window = {
+      localStorage: {
+        getItem: (key) => (store.has(key) ? store.get(key) : null),
+        setItem: (key, value) => store.set(key, String(value)),
+        removeItem: (key) => store.delete(key),
+      },
+    };
+
+    const legacy = {
+      'comp-ch01-001': {
+        kind: 'single',
+        selected: [0],
+        submitted: true,
+        isCorrect: true,
+        updatedAt: 100,
+      },
+      'comp-ch03-003': {
+        kind: 'open',
+        draft: '认证前的旧草稿',
+        status: 'needs-review',
+        updatedAt: 150,
+      },
+    };
+    const newerAnonymous = {
+      'comp-ch01-001': {
+        kind: 'single',
+        selected: [1],
+        submitted: true,
+        isCorrect: false,
+        updatedAt: 200,
+      },
+    };
+    store.set(getStorageKey('compiler'), JSON.stringify(legacy));
+    store.set(getScopedStorageKey('compiler'), JSON.stringify(newerAnonymous));
+
+    const recovered = loadCourseProgress('compiler');
+    assert.equal(recovered['comp-ch01-001'].selected[0], 1);
+    assert.equal(recovered['comp-ch03-003'].draft, '认证前的旧草稿');
+
+    const migrated = migrateLegacyProgressToUser('compiler', 'user-a');
+    assert.equal(migrated['comp-ch01-001'].updatedAt, 200);
+    assert.equal(migrated['comp-ch03-003'].draft, '认证前的旧草稿');
+    assert.deepEqual(loadCourseProgress('compiler', 'user-a'), migrated);
+    assert.deepEqual(loadCourseProgress('compiler', 'user-b'), {});
+    assert.equal(store.has(getScopedStorageKey('compiler')), false);
+
+    assert.equal(clearCourseProgress('compiler', 'user-a'), true);
+    assert.deepEqual(loadCourseProgress('compiler', 'user-a'), {});
+    assert.deepEqual(JSON.parse(store.get(getStorageKey('compiler'))), legacy);
+  } finally {
+    if (originalWindow === undefined) delete globalThis.window;
+    else globalThis.window = originalWindow;
+  }
+});
+
+test('mergeCourseProgress resolves each question independently by updatedAt', () => {
+  const { mergeCourseProgress } = quizState;
+  const older = {
+    a: { kind: 'single', selected: [0], submitted: true, isCorrect: true, updatedAt: 100 },
+    b: { kind: 'open', draft: 'old', status: 'unstarted', updatedAt: 100 },
+  };
+  const newer = {
+    a: { kind: 'single', selected: [1], submitted: true, isCorrect: false, updatedAt: 50 },
+    b: { kind: 'open', draft: 'new', status: 'mastered', updatedAt: 200 },
+    c: { kind: 'multi', selected: [0, 2], submitted: true, isCorrect: true, updatedAt: 300 },
+  };
+  const merged = mergeCourseProgress(older, newer);
+  assert.equal(merged.a.selected[0], 0);
+  assert.equal(merged.b.draft, 'new');
+  assert.equal(merged.c.kind, 'multi');
+});
