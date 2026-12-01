@@ -552,3 +552,24 @@ test('mergeCourseProgress resolves each question independently by updatedAt', ()
   assert.equal(merged.b.draft, 'new');
   assert.equal(merged.c.kind, 'multi');
 });
+
+
+test('groupQuestionsByChapter groups non-adjacent chapters without losing global question indices', () => {
+  const { groupQuestionsByChapter } = quizState;
+  const reordered = [
+    SAMPLE_QUESTIONS[2],
+    SAMPLE_QUESTIONS[0],
+    SAMPLE_QUESTIONS[1],
+    SAMPLE_QUESTIONS[3],
+  ];
+  const groups = groupQuestionsByChapter(reordered);
+  assert.deepEqual(groups.map((group) => group.chapterSlug), [
+    '03-lexical',
+    '01-intro',
+    '05-top-down',
+  ]);
+  assert.deepEqual(groups[0].items.map((item) => item.index), [0, 2]);
+  assert.deepEqual(groups[1].items.map((item) => item.index), [1]);
+  assert.deepEqual(groups[2].items.map((item) => item.index), [3]);
+  assert.equal(groups[0].items[1].question.id, 'comp-ch03-002');
+});

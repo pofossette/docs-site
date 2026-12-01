@@ -32,6 +32,7 @@ import {
   computeCourseStats,
   filterQuestions,
   getQuestionStatus,
+  groupQuestionsByChapter,
   shuffleQuestions,
   summarizeQuestionStem,
 } from './quizState';
@@ -159,6 +160,11 @@ export const QuizWorkbench: React.FC<QuizWorkbenchProps> = ({ course }) => {
         (retainedIds.has(q.id) && statusAgnosticMatches.has(q.id))
     );
   }, [allQuestions, progress, filters, baseFilteredQuestions, retainedIds]);
+
+  const questionMatrixGroups = useMemo(
+    () => groupQuestionsByChapter(filteredQuestions),
+    [filteredQuestions]
+  );
 
   // Clear retained IDs & reset page when explicit filters change
   useEffect(() => {
@@ -803,33 +809,52 @@ export const QuizWorkbench: React.FC<QuizWorkbenchProps> = ({ course }) => {
                     </span>
                   </div>
                 </div>
-                <div className="grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 gap-1.5 max-h-56 overflow-y-auto p-0.5">
-                  {filteredQuestions.map((q, idx) => {
-                    const status = getQuestionStatus(q, progress);
-                    const isCurrent = idx === quizIndex;
-                    let cellCls =
-                      'border-[var(--vz-border)] bg-[var(--vz-surface)] text-[var(--vz-ink-muted)] hover:border-[var(--vz-border-strong)]';
-                    if (status === 'mastered') {
-                      cellCls =
-                        'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-700/70 dark:bg-emerald-950/60 dark:text-emerald-300';
-                    } else if (status === 'needs-review') {
-                      cellCls =
-                        'border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-300';
-                    }
-                    return (
-                      <button
-                        key={q.id}
-                        type="button"
-                        onClick={() => setQuizIndex(idx)}
-                        className={`h-8 rounded-lg border font-mono text-[11px] font-semibold tabular-nums transition-all cursor-pointer ${cellCls} ${
-                          isCurrent ? 'ring-2 ring-[var(--vz-accent)] ring-offset-1' : ''
-                        }`}
-                        title={`${idx + 1}. ${q.category}`}
-                      >
-                        {idx + 1}
-                      </button>
-                    );
-                  })}
+                <div className="max-h-64 space-y-3 overflow-y-auto p-0.5">
+                  {questionMatrixGroups.map((group) => (
+                    <section
+                      key={group.chapterSlug}
+                      aria-label={`${group.chapterTitle}题号`}
+                      className="rounded-xl border border-[var(--vz-border)] bg-[var(--vz-surface)] p-2.5"
+                    >
+                      <div className="mb-2 flex items-center justify-between gap-3 px-1">
+                        <h4 className="m-0 truncate text-[11px] font-semibold text-[var(--vz-ink)]">
+                          {group.chapterTitle}
+                        </h4>
+                        <span className="shrink-0 font-mono text-[10px] text-[var(--vz-ink-subtle)]">
+                          {group.items.length} 题
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-12 md:grid-cols-16">
+                        {group.items.map(({ question: q, index }) => {
+                          const status = getQuestionStatus(q, progress);
+                          const isCurrent = index === quizIndex;
+                          let cellCls =
+                            'border-[var(--vz-border)] bg-[var(--vz-surface)] text-[var(--vz-ink-muted)] hover:border-[var(--vz-border-strong)]';
+                          if (status === 'mastered') {
+                            cellCls =
+                              'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-700/70 dark:bg-emerald-950/60 dark:text-emerald-300';
+                          } else if (status === 'needs-review') {
+                            cellCls =
+                              'border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-300';
+                          }
+                          return (
+                            <button
+                              key={q.id}
+                              type="button"
+                              onClick={() => setQuizIndex(index)}
+                              aria-label={`第 ${index + 1} 题，${q.category}`}
+                              className={`h-8 rounded-lg border font-mono text-[11px] font-semibold tabular-nums transition-all cursor-pointer ${cellCls} ${
+                                isCurrent ? 'ring-2 ring-[var(--vz-accent)] ring-offset-1' : ''
+                              }`}
+                              title={`${index + 1}. ${q.category}`}
+                            >
+                              {index + 1}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  ))}
                 </div>
               </div>
             )}

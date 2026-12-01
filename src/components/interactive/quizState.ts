@@ -415,6 +415,33 @@ export function getKindLabel(kind: QuizQuestion['kind']): string {
   return '单选';
 }
 
+export interface ChapterQuestionGroup {
+  chapterSlug: string;
+  chapterTitle: string;
+  items: Array<{ question: QuizQuestion; index: number }>;
+}
+
+export function groupQuestionsByChapter(
+  questions: readonly QuizQuestion[]
+): ChapterQuestionGroup[] {
+  const groups: ChapterQuestionGroup[] = [];
+  const byChapter = new Map<string, ChapterQuestionGroup>();
+  questions.forEach((question, index) => {
+    let group = byChapter.get(question.chapterSlug);
+    if (!group) {
+      group = {
+        chapterSlug: question.chapterSlug,
+        chapterTitle: question.chapterTitle,
+        items: [],
+      };
+      byChapter.set(question.chapterSlug, group);
+      groups.push(group);
+    }
+    group.items.push({ question, index });
+  });
+  return groups;
+}
+
 export function summarizeQuestionStem(text: string): string {
   return text
     .replace(/```[\s\S]*?```/g, ' [代码] ')
