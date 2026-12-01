@@ -549,3 +549,15 @@ body {
 :root[data-theme='light'] .sl-markdown-content pre.mermaid svg span.edgeLabel {
   background-color: #ffffff !important;
 }
+
+
+/* Collapsible desktop navigation; the mobile drawer keeps its native behavior. */
+@media (min-width: 50rem) {
+  html[data-has-sidebar][data-sidebar-collapsed] {
+    --sl-content-inline-start: 0rem;
+  }
+
+  html[data-has-sidebar][data-sidebar-collapsed] .sidebar-pane {
+    display: none;
+  }
+}

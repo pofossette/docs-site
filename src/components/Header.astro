@@ -6,13 +6,28 @@ import Search from 'virtual:starlight/components/Search';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import AccountMenu from './interactive/AccountMenu';
+import SidebarToggle from './interactive/SidebarToggle';
 
 const shouldRenderSearch =
 	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+const { hasSidebar } = Astro.locals.starlightRoute;
 ---
 
+<script is:inline>
+	(() => {
+		try {
+			if (document.documentElement.hasAttribute('data-has-sidebar') && localStorage.getItem('docs-site-sidebar-collapsed') === 'true') {
+				document.documentElement.setAttribute('data-sidebar-collapsed', '');
+			}
+		} catch {}
+	})();
+</script>
+
 <div class="header">
-	<div class="title-wrapper sl-flex"><SiteTitle /></div>
+	<div class="title-wrapper sl-flex">
+		{hasSidebar && <SidebarToggle client:load />}
+		<SiteTitle />
+	</div>
 	<div class="sl-flex print:hidden">{shouldRenderSearch && <Search />}</div>
 	<div class="sl-hidden md:sl-flex print:hidden right-group">
 		<div class="sl-flex social-icons"><SocialIcons /></div>
@@ -32,6 +47,7 @@ const shouldRenderSearch =
 		}
 
 		.title-wrapper {
+			gap: 0.75rem;
 			overflow: clip;
 			padding: 0.25rem;
 			margin: -0.25rem;
