@@ -209,11 +209,36 @@ function BulletList({ items }: { items: string[] }) {
 
 export default function RePhaseExplorer() {
   const [selectedId, setSelectedId] = useState<string>('elicit');
+  const [collapsed, setCollapsed] = useState(false);
   const elements = useMemo(buildElements, []);
   const phase = PHASES.find((p) => p.id === selectedId) ?? PHASES[0];
 
+  const toggleButton = (className: string) => (
+    <button
+      type="button"
+      onClick={() => setCollapsed((c) => !c)}
+      aria-label={collapsed ? '展开阶段详情' : '收起阶段详情'}
+      title={collapsed ? '展开阶段详情' : '收起阶段详情'}
+      className={`inline-flex items-center justify-center rounded-md border border-gray-200 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:border-gray-600 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200 ${className}`}
+    >
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={`h-3.5 w-3.5 transition-transform ${collapsed ? 'rotate-180' : ''}`}
+      >
+        <path d="M10 3 5 8l5 5" />
+      </svg>
+    </button>
+  );
+
   return (
-    <div className="not-content grid gap-4 lg:grid-cols-2">
+    <div
+      className={`not-content grid gap-4 ${collapsed ? 'lg:grid-cols-[minmax(0,1fr)_auto]' : 'lg:grid-cols-2'}`}
+    >
       <div className="min-w-0">
         <CytoscapeCanvas
           elements={elements}
@@ -230,6 +255,14 @@ export default function RePhaseExplorer() {
         </p>
       </div>
 
+      {collapsed ? (
+        <div className="flex min-w-0 items-center gap-2 self-start rounded-xl border border-gray-200 bg-white px-2 py-2 shadow-sm lg:w-11 lg:flex-col lg:py-3 dark:border-gray-700 dark:bg-gray-900">
+          {toggleButton('h-7 w-7 shrink-0')}
+          <span className="text-xs font-medium text-gray-500 lg:[writing-mode:vertical-rl] dark:text-gray-400">
+            {phase.title}
+          </span>
+        </div>
+      ) : (
       <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="!m-0 text-lg font-bold text-gray-900 dark:text-gray-50">{phase.title}</h3>
@@ -238,6 +271,7 @@ export default function RePhaseExplorer() {
           >
             {phase.category}
           </span>
+          <span className="ml-auto">{toggleButton('h-7 w-7')}</span>
         </div>
         <p className="!mt-1 !mb-4 text-sm text-gray-500 dark:text-gray-400">{phase.english}</p>
 
@@ -269,6 +303,7 @@ export default function RePhaseExplorer() {
           )}
         </div>
       </div>
+      )}
     </div>
   );
 }

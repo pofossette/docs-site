@@ -7,10 +7,11 @@ import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import AccountMenu from './interactive/AccountMenu';
 import SidebarToggle from './interactive/SidebarToggle';
+import RightSidebarToggle from './interactive/RightSidebarToggle';
 
 const shouldRenderSearch =
 	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
-const { hasSidebar } = Astro.locals.starlightRoute;
+const { hasSidebar, toc } = Astro.locals.starlightRoute;
 ---
 
 <script is:inline>
@@ -18,6 +19,9 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		try {
 			if (document.documentElement.hasAttribute('data-has-sidebar') && localStorage.getItem('docs-site-sidebar-collapsed') === 'true') {
 				document.documentElement.setAttribute('data-sidebar-collapsed', '');
+			}
+			if (localStorage.getItem('docs-site-toc-collapsed') === 'true') {
+				document.documentElement.setAttribute('data-toc-collapsed', '');
 			}
 		} catch {}
 	})();
@@ -33,6 +37,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		<div class="sl-flex social-icons"><SocialIcons /></div>
 		<AccountMenu client:load />
 		<LanguageSelect />
+		{toc && <RightSidebarToggle client:load />}
 	</div>
 </div>
 

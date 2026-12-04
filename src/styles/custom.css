@@ -561,3 +561,24 @@ body {
     display: none;
   }
 }
+
+
+/* Wider reading column (Starlight default is 45rem). */
+:root {
+  --sl-content-width: 60rem;
+}
+
+/* Collapsible "On this page" right sidebar (desktop only, mirrors the left nav toggle). */
+@media (min-width: 72rem) {
+  html[data-toc-collapsed] {
+    --__toc-width: 0rem;
+  }
+
+  html[data-toc-collapsed] .right-sidebar-container {
+    display: none;
+  }
+
+  html[data-has-sidebar][data-has-toc][data-toc-collapsed] .main-pane {
+    width: 100%;
+  }
+}
