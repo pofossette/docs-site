@@ -142,10 +142,17 @@ export const AccountMenu: React.FC = () => {
       <div ref={rootRef} className="relative flex items-center">
         <button
           type="button"
-          aria-label={user ? `打开 ${displayName} 的账号菜单` : '打开登录与外观菜单'}
-          aria-haspopup="menu"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((value) => !value)}
+          aria-label={user ? `打开 ${displayName} 的账号菜单` : '登录并同步答题进度'}
+          aria-haspopup={user ? 'menu' : 'dialog'}
+          aria-expanded={user ? menuOpen : loginOpen}
+          onClick={() => {
+            if (user) {
+              setMenuOpen((value) => !value);
+            } else {
+              setMenuOpen(false);
+              setLoginOpen(true);
+            }
+          }}
           className={`inline-flex cursor-pointer items-center gap-1 rounded-full border transition-all hover:border-[var(--vz-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--vz-accent-bg)] ${
             menuOpen
               ? 'border-[var(--vz-accent)] bg-[var(--vz-accent-bg)]'
