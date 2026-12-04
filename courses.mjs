@@ -25,7 +25,7 @@ export const COURSES = {
     id: 'se-req',
     base: '/se-req',
     title: '软件需求分析交互笔记',
-    description: '软件需求工程与建模全景交互式学习指南与 15 讲通关路线图。',
+    description: '软件需求工程与建模全景交互式学习指南与 17 讲通关路线图。',
     chapterSlugs: [
       '01-intro',
       '02-user-view',
@@ -43,6 +43,7 @@ export const COURSES = {
       '14-traceability',
       '15-summary',
       '16-quiz-master',
+      '17-diagram-gallery',
     ],
   },
 };
