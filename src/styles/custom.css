@@ -580,5 +580,6 @@ body {
 
   html[data-has-sidebar][data-has-toc][data-toc-collapsed] .main-pane {
     width: 100%;
+    --sl-content-margin-inline: auto;
   }
 }
