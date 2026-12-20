@@ -7,8 +7,13 @@ sidebar:
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import ChapterExercises from '../../../../components/interactive/ChapterExercises';
 
 > 本篇按老师给出的 **10 项考试重点**组织，依据课程配套教材《程序设计语言 编译原理》的术语与算法展开。代码示例采用熟悉的 JavaScript 风格；为了演示静态语义分析，声明中加入 `int`、`bool` 等类型，并按静态作用域规则处理。
+
+<Aside type="note" title="经典例题与云同步">
+每个考点配有 1 道即时判分题和 1 道综合大题，共 20 道。答题记录与全课程刷题中心共用同一份数据：未登录时保存在本机；点击右上角账号菜单登录后，客观题选项与判分结果、开放题草稿和自评状态会自动同步到云端，可跨设备继续练习。
+</Aside>
 
 ## 专题导览：十条主线，一条编译流水线
 
@@ -75,6 +80,14 @@ STORE [total], R1
 - 语法分析只检查“结构是否符合文法”；`total = ready + 1` 可以语法正确但类型错误。
 - IR 优化必须保持程序可观察行为等价。
 - 目标代码生成直接面向寄存器、寻址方式和具体指令系统。
+
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="02-pipeline"
+  title="考点一经典例题"
+  questionIds={['comp-exam-01-q01', 'comp-exam-01-q02']}
+/>
 
 ---
 
@@ -146,6 +159,14 @@ S ⇒ (S)S ⇒ ((S)S)S ⇒* (())S ⇒ (())()
 2. 给至少两个接受例和一个拒绝例。
 3. 对 CFG 再写一条推导或画语法树，证明结构理解正确。
 4. 注意 $\epsilon$ 是空串；$r^*$ 可以接受零次重复。
+
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="04-grammar-intro"
+  title="考点二经典例题"
+  questionIds={['comp-exam-02-q01', 'comp-exam-02-q02']}
+/>
 
 ---
 
@@ -230,6 +251,14 @@ $$P_1=\{\{A,D\},\{B\},\{C\}\}$$
 子集构造要写出“状态子集”和“含原终态者为终态”；最小化要写出每轮划分及分裂理由。仅说“合并等价状态”没有展示算法过程。
 </Aside>
 
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="03-lexical"
+  title="考点三经典例题"
+  questionIds={['comp-exam-03-q01', 'comp-exam-03-q02']}
+/>
+
 ---
 
 ## 考点四：词法分析与 AST 构建
@@ -297,6 +326,14 @@ AST 会省略分号、括号等不再影响结构的细节；完整语法分析�
 2. 同级运算符的结合性是否正确；
 3. 括号是否改变子树归属；
 4. 一元运算符是否只有一个操作数。
+
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="03-lexical"
+  title="考点四经典例题"
+  questionIds={['comp-exam-04-q01', 'comp-exam-04-q02']}
+/>
 
 ---
 
@@ -411,6 +448,14 @@ $$
 
 预测分析时：栈顶为终结符就与输入匹配并弹出；栈顶为非终结符就查表，弹出后将产生式右部**逆序入栈**；右部为 $\epsilon$ 时不再压入任何符号；栈顶 `$` 与输入 `$` 相遇则接受。
 
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="05-top-down"
+  title="考点五经典例题"
+  questionIds={['comp-exam-05-q01', 'comp-exam-05-q02']}
+/>
+
 ---
 
 ## 考点六：LR(0) 与 SLR 语法分析
@@ -519,6 +564,14 @@ FOLLOW(T) = FOLLOW(F) = { +, *, ), $ }
 
 **LR(0) 填表规则**与上表的区别只在归约：LR(0) 将归约动作填到该状态所有终结符列，SLR 只填 FOLLOW 列；移进、接受和 GOTO 都由项目集 DFA 给出。
 
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="06-bottom-up"
+  title="考点六经典例题"
+  questionIds={['comp-exam-06-q01', 'comp-exam-06-q02']}
+/>
+
 ---
 
 ## 考点七：属性文法与语法制导翻译
@@ -579,6 +632,14 @@ t2 = price + t1
 ```
 
 这就是“语法结构驱动翻译”：每识别出一个语法单位，就执行与它绑定的语义动作。
+
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="07-semantics"
+  title="考点七经典例题"
+  questionIds={['comp-exam-07-q01', 'comp-exam-07-q02']}
+/>
 
 ---
 
@@ -650,6 +711,14 @@ int demo(int limit) {
 | 控制语句上下文 | 在循环外使用只允许出现于循环内的语句 |
 
 若语言允许 `int` 到 `real` 的隐式转换，语义分析还应在 AST 或 IR 中显式插入转换节点，例如 `inttoreal`，为后续指令选择提供准确类型。
+
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="07-semantics"
+  title="考点八经典例题"
+  questionIds={['comp-exam-08-q01', 'comp-exam-08-q02']}
+/>
 
 ---
 
@@ -739,6 +808,14 @@ Lfalse:
 
 单遍生成代码时，跳转目标可能尚未确定。教材用 `makelist()` 保存待填指令、`merge()` 合并跳转链、`backpatch()` 在目标地址确定后统一回填。它解决的是**向前跳转目标未知**的问题。
 
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="08-control-flow"
+  title="考点九经典例题"
+  questionIds={['comp-exam-09-q01', 'comp-exam-09-q02']}
+/>
+
 ---
 
 ## 考点十：活性分析与基本代码优化
@@ -804,6 +881,14 @@ return x
 <Aside type="caution" title="死代码删除的前提">
 “后面没使用”还不够，语句本身也必须是可删除的纯计算。函数调用、输入输出、异常相关操作和对外部状态的写入可能具有副作用，不能仅因返回值未使用就直接删除。
 </Aside>
+
+<ChapterExercises
+  client:visible
+  course="compiler"
+  chapterSlug="11-optimization"
+  title="考点十经典例题"
+  questionIds={['comp-exam-10-q01', 'comp-exam-10-q02']}
+/>
 
 ---
 

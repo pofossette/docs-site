@@ -136,6 +136,7 @@ test('quiz datasets pass structural, link, KaTeX, coverage, and sanitization che
     resolve(siteRoot, 'src/data/compilerQuestionsPart1.ts'),
     resolve(siteRoot, 'src/data/compilerQuestionsPart2.ts'),
     resolve(siteRoot, 'src/data/compilerQuestionsPart3.ts'),
+    resolve(siteRoot, 'src/data/compilerExamFocusQuestions.ts'),
     seReqDataPath,
   ];
   for (const filePath of rawDataFiles) {

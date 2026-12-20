@@ -26,6 +26,8 @@ export interface ChapterExercisesProps {
   course: CourseId;
   chapterSlug: string;
   quizHubHref?: string;
+  questionIds?: string[];
+  title?: string;
 }
 
 type ChapterTab = 'all' | 'objective' | 'open';
@@ -34,11 +36,18 @@ export const ChapterExercises: React.FC<ChapterExercisesProps> = ({
   course,
   chapterSlug,
   quizHubHref,
+  questionIds,
+  title = '本章全量配套练习',
 }) => {
-  const chapterQuestions = useMemo(
-    () => getChapterQuestions(course, chapterSlug),
-    [course, chapterSlug]
-  );
+  const chapterQuestions = useMemo(() => {
+    const questions = getChapterQuestions(course, chapterSlug);
+    if (!questionIds) return questions;
+    const byId = new Map(questions.map((question) => [question.id, question]));
+    return questionIds.flatMap((id) => {
+      const question = byId.get(id);
+      return question ? [question] : [];
+    });
+  }, [course, chapterSlug, questionIds]);
 
   const quizProgress = useQuizProgress(course);
   const { progress } = quizProgress;
@@ -138,7 +147,7 @@ export const ChapterExercises: React.FC<ChapterExercisesProps> = ({
   return (
     <section
       className="vz-shell not-content my-6 rounded-2xl border border-[var(--vz-border)] bg-[var(--vz-surface)] text-[var(--vz-ink)] overflow-hidden"
-      aria-label="本章节配套习题"
+      aria-label={title}
     >
       {/* Chapter Summary Header */}
       <div className="vz-header px-5 py-4 bg-[var(--vz-surface-subtle)] border-b border-[var(--vz-border)] space-y-3">
@@ -149,7 +158,7 @@ export const ChapterExercises: React.FC<ChapterExercisesProps> = ({
             </span>
             <div>
               <div className="text-sm font-semibold text-[var(--vz-ink)] tracking-tight">
-                本章全量配套练习（{stats.total} 题）
+                {title}（{stats.total} 题）
               </div>
               <div className="text-xs font-mono text-[var(--vz-ink-muted)]">
                 客观自测 {stats.objectiveTotal} · 开放思考与大题 {stats.openTotal} · 已掌握{' '}
