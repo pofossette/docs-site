@@ -15,6 +15,8 @@ export { default as OpenQuizCard } from './OpenQuizCard';
 export * from './OpenQuizCard';
 export { default as ChapterExercises } from './ChapterExercises';
 export * from './ChapterExercises';
+export { default as DownloadHtmlButton } from './DownloadHtmlButton';
+export * from './DownloadHtmlButton';
 export { default as QuizWorkbench } from './QuizWorkbench';
 export * from './QuizWorkbench';
 export { default as CytoscapeCanvas } from './CytoscapeCanvas';
