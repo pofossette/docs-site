@@ -16,6 +16,10 @@ const FORBIDDEN_SENSITIVE_TERMS = [
   '何冬杰',
   '熊锋',
   '范嘉熠',
+  '谢今',
+  '谢 今',
+  'xiejin',
+  '信息技术科研楼',
   '20241296',
   '归档-2026',
   '虎书-RISCV',
@@ -115,19 +119,21 @@ async function loadCourseDatasets() {
 test('quiz datasets pass structural, link, KaTeX, coverage, and sanitization checks', async () => {
   const compilerDataPath = resolve(siteRoot, 'src/data/compilerQuestions.ts');
   const seReqDataPath = resolve(siteRoot, 'src/data/seReqQuestions.ts');
+  const aiIntroDataPath = resolve(siteRoot, 'src/data/aiIntroQuestions.ts');
 
-  if (!existsSync(compilerDataPath) || !existsSync(seReqDataPath)) {
+  if (!existsSync(compilerDataPath) || !existsSync(seReqDataPath) || !existsSync(aiIntroDataPath)) {
     assert.fail(
-      'Data files compilerQuestions.ts and seReqQuestions.ts are not created yet (expected once Tasks 3-5 complete).'
+      'Data files compilerQuestions.ts, seReqQuestions.ts and aiIntroQuestions.ts must exist.'
     );
   }
 
   const { COURSES, dataMod } = await loadCourseDatasets();
   const compilerQs = dataMod.getCourseQuestions('compiler');
   const seReqQs = dataMod.getCourseQuestions('se-req');
+  const aiIntroQs = dataMod.getCourseQuestions('ai-intro');
   assert.ok(
-    compilerQs.length > 0 && seReqQs.length > 0,
-    'src/data/index.ts must wire compilerQuestions and seReqQuestions'
+    compilerQs.length > 0 && seReqQs.length > 0 && aiIntroQs.length > 0,
+    'src/data/index.ts must wire compilerQuestions, seReqQuestions and aiIntroQuestions'
   );
 
   // Check raw files for forbidden terms
@@ -138,6 +144,7 @@ test('quiz datasets pass structural, link, KaTeX, coverage, and sanitization che
     resolve(siteRoot, 'src/data/compilerQuestionsPart3.ts'),
     resolve(siteRoot, 'src/data/compilerExamFocusQuestions.ts'),
     seReqDataPath,
+    aiIntroDataPath,
   ];
   for (const filePath of rawDataFiles) {
     const raw = readFileSync(filePath, 'utf8');
@@ -242,11 +249,16 @@ test('quiz datasets pass structural, link, KaTeX, coverage, and sanitization che
     (s) => s !== '13-quiz-master' && s !== 'algorithms-reference'
   );
   const seReqChapterSlugs = COURSES['se-req'].chapterSlugs.filter(
-    (s) => s !== '16-quiz-master'
+    (s) => s !== '16-quiz-master' && s !== '17-diagram-gallery'
+  );
+
+  const aiIntroChapterSlugs = COURSES['ai-intro'].chapterSlugs.filter(
+    (s) => s !== '07-quiz-master'
   );
 
   validateBank('compiler', compilerQs, compilerChapterSlugs);
   validateBank('se-req', seReqQs, seReqChapterSlugs);
+  validateBank('ai-intro', aiIntroQs, aiIntroChapterSlugs);
 
   // Coverage floors per spec
   const seReqTextbookCount = seReqQs.filter((q) => q.source === '课后题库').length;

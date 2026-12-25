@@ -1,6 +1,7 @@
 import type { ChapterMeta, CourseId, QuizQuestion } from '../types/quiz';
 import { compilerQuestions } from './compilerQuestions.ts';
 import { seReqQuestions } from './seReqQuestions.ts';
+import { aiIntroQuestions, AI_INTRO_CHAPTER_META } from './aiIntroQuestions.ts';
 
 export const COURSE_CHAPTER_META: Record<CourseId, ChapterMeta[]> = {
   compiler: [
@@ -34,10 +35,13 @@ export const COURSE_CHAPTER_META: Record<CourseId, ChapterMeta[]> = {
     { slug: '14-traceability', title: '14. 需求跟踪能力与全链路矩阵' },
     { slug: '15-summary', title: '15. 需求工程总结与知识体系' },
   ],
+  'ai-intro': AI_INTRO_CHAPTER_META,
 };
 
 export function getCourseQuestions(course: CourseId): QuizQuestion[] {
-  return course === 'compiler' ? compilerQuestions : seReqQuestions;
+  if (course === 'compiler') return compilerQuestions;
+  if (course === 'se-req') return seReqQuestions;
+  return aiIntroQuestions;
 }
 
 export function getChapterQuestions(

@@ -1,4 +1,4 @@
-export type CourseId = 'compiler' | 'se-req';
+export type CourseId = 'compiler' | 'se-req' | 'ai-intro';
 
 export type QuestionKind = 'single' | 'multi' | 'open';
 

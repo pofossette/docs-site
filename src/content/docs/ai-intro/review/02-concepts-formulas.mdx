@@ -1,0 +1,77 @@
+---
+title: 02. 核心概念与公式速查表
+description: 按六大模块汇总人工智能导论的高频术语、符号定义、核心公式与适用条件。
+sidebar:
+  order: 2
+---
+
+## 模块一：知识表示与状态空间
+
+| 概念 | 形式化 / 结构 | 关键说明 |
+| :--- | :--- | :--- |
+| 知识表示三学派 | 符号主义 / 经验主义 / 连接主义 | 符号主义：谓词、产生式、框架；经验主义：状态、特征表示；连接主义：语义向量、网络权重 |
+| 五种联结词 | $\neg, \land, \lor, \rightarrow, \leftrightarrow$ | $p \rightarrow q \equiv \neg p \lor q$；仅 $p=1,q=0$ 时 $p\to q$ 为假 |
+| 德摩根律 | $\neg(\alpha\land\beta)\equiv\neg\alpha\lor\neg\beta$ | 对偶式：$\neg(\alpha\lor\beta)\equiv\neg\alpha\land\neg\beta$ |
+| 量词否定等价 | $\neg\forall x P(x)\equiv\exists x\neg P(x)$ | 另有 $\forall x\neg P(x)\equiv\neg\exists x P(x)$ |
+| 量词推理规则 | UI：$(\forall x)A(x)\Rightarrow A(y)$；EI：$(\exists x)A(x)\Rightarrow A(c)$ | $c$ 须为未出现过的特定新常量；UG 引入全称量词要求 $y$ 不受特定前提约束；EG 引入存在量词 |
+| 函数与谓词 | 函数 $f(x)\to$ 个体值；谓词 $P(x)\to\{\mathrm{True},\mathrm{False}\}$ | 函数返回值，谓词返回真假 |
+| 产生式与蕴涵区别 | 产生式可带置信度，匹配可不精确，后件可为操作 | 蕴涵式只表达精确逻辑关系且要求精确匹配；产生式三部件：规则库、综合数据库、控制系统（推理机） |
+| 语义网络基元 | $(\text{节点1}, \text{弧}, \text{节点2})$ | ISA：实例与类；AKO：子类与超类；A-Member-of：个体与集体；Part of：部分与整体 |
+| 框架结构 | 框架 $\to$ 槽（slot）$\to$ 侧面（facet）$\to$ 侧面值 + 约束 | 特性：结构性、继承性、自然性；槽值引用另一框架形成横向联系，上下层继承形成纵向从属 |
+| 状态空间 | $(S, F, G)$，图节点为状态、边为算符 | $S$ 为初始状态集合，$F$ 为算符集，$G$ 为目标状态集合 |
+
+---
+
+## 模块二：搜索与启发式搜索
+
+| 方法 | OPEN 表策略 | 完备性 / 最优性 | 要点 |
+| :--- | :--- | :--- | :--- |
+| BFS 宽度优先 | 队尾入队（FIFO），按层扩展 | 有解必能找到；单位步长代价下最短 | 根深度为 0；效率较低、占内存 |
+| DFS 深度优先 | 表首压入（LIFO 栈），向深处扩展 | 不保证最优；无界或界不合理可能找不到解 | 引入深度界限防无限纵深；最坏退化为穷举 |
+| 等代价搜索 UCS | 每次取最小 $g(n)$ | 边代价非负时最优（Dijkstra 思想） | $g(n_2)=g(n_1)+c(n_1,n_2)$；按等代价“断层”扩展 |
+| A 算法 | 按最小 $f(n)=g(n)+h(n)$ 重排 OPEN 表 | 对 $h(n)$ 无限制，不保证完备或最优 | $g(n)$ 为已付实际代价，$h(n)$ 为剩余估计代价 |
+| A* 算法 | A 算法 + $h(n)\le h^*(n)$ | 有解时保证找到最优解 | $h(n)$ 是可采纳（不高估）的下界估计；$h(n)=0$ 退化为 UCS |
+| A* 旧节点处理 | 后继已在 OPEN 或 CLOSED | 若新路径 $g$ 更小则修改父指针与 $g,f$ 值 | 若 $g$ 未减小，保留原指针；不在两表中则新入 OPEN |
+
+---
+
+## 模块三：遗传、粒子群与蚁群算法
+
+| 算法 | 核心公式 / 规则 | 参数与机制提醒 |
+| :--- | :--- | :--- |
+| GA 二进制解码 | $x=x_{\min}+\delta\sum_{i=1}^{L}b_i2^{i-1}$，$\delta=\frac{x_{\max}-x_{\min}}{2^L-1}$ | 串长按精度定：$\delta$ 越小所需 $L$ 越大；二进制存在“汉明悬崖”（如 `0111` 到 `1000` 需全位翻转），可用格雷码缓解 |
+| GA 适应度映射 | 最大化：$\mathrm{Fit}=f(x)$；最小化：$\mathrm{Fit}=1/f(x)$（需保证非负或平移处理） | 尺度变换（线性 $f'=af+b$、幂 $f^K$、指数 $e^{-af}$）用于防止“超级个体”过早收敛或群体停滞 |
+| GA 轮盘赌 | $p_{si}=\frac{f_i}{\sum_{j=1}^{M}f_j}$，$q_i=\sum_{j=1}^{i}p_{sj}$ | 生成 $r\sim U[0,1]$，选满足 $q_{k-1}<r\le q_k$ 的个体 $k$ |
+| PSO 速度更新 | $v_j^i(k+1)=\omega v_j^i + \varphi_1 r_1(pBest_j^i-x_j^i)+\varphi_2 r_2(pBest_j^g-x_j^i)$ | 惯性 $\omega$、认知 $\varphi_1$、社会 $\varphi_2$ 三项；位置 $x^i(k+1)=x^i(k)+v^i(k+1)$，越界需限幅 |
+| PSO 惯性权重 | $\omega=\omega_{\max}-\frac{\omega_{\max}-\omega_{\min}}{iter_{\max}}\cdot iter$ | 先大 $\omega$ 利全局探索，后小 $\omega$ 利局部精细开发 |
+| ACO 转移概率 | $p_{xy}=\dfrac{[\tau_{xy}]^\alpha[\eta_{xy}]^\beta}{\sum_{i\in\mathrm{allowed}}[\tau_{xi}]^\alpha[\eta_{xi}]^\beta}$ | $\eta_{xy}=1/d_{xy}$ 为能见度；只在未访问合理路径集合中归一化，禁忌表防走回头路 |
+| ACO 信息素更新 | $\tau_{xy}(t+1)=\rho\,\tau_{xy}(t)+\sum_k \Delta\tau_{xy}^k(t)$，$\Delta\tau_{xy}^k=\frac{Q}{L_k}$（蚁圈模型） | 注意：课件用 $\rho$ 作**信息素保持系数**（$0<\rho<1$），挥发率则为 $1-\rho$；$L_k$ 越短贡献越大 |
+
+---
+
+## 模块四：机器学习算法
+
+| 主题 | 核心公式 | 易错点 |
+| :--- | :--- | :--- |
+| 误差与精度 | $\text{精度}=1-\text{错误率}$ | 训练误差（经验误差）低不等于泛化误差低；测试误差用来近似泛化误差，验证集用于模型选择与调参 |
+| KNN 距离 | 曼哈顿 $d=\sum_j\|x_{ij}-x_{kj}\|$；欧氏 $d=\sqrt{\sum_j(x_{ij}-x_{kj})^2}$ | 特征量纲差异大时必须归一化；$K$ 太小易过拟合噪声，太大邻域过宽抹平边界 |
+| 信息熵 | $\operatorname{Ent}(D)=-\sum_{k=1}^{m}p_k\log_2 p_k$ | 约定 $0\log_2 0=0$；二分类 $p=0.5$ 时熵最大为 1 bit |
+| 信息增益（ID3） | $\operatorname{Gain}(D,a)=\operatorname{Ent}(D)-\sum_{v=1}^{V}\frac{\|D^v\|}{\|D\|}\operatorname{Ent}(D^v)$ | 选增益最大属性；偏好多取值属性；ID3 原生不便直接处理连续值与缺失值 |
+| 信息增益比（C4.5） | $g_r(D,A)=\frac{Gain(D,A)}{H_A(D)}$，$H_A(D)=-\sum_{i}\frac{\|D_i\|}{\|D\|}\log_2\frac{\|D_i\|}{\|D\|}$ | $H_A(D)$ 是按属性 $A$ 取值划分的分裂信息熵（注意：不是类别标签熵） |
+| 一元线性回归 | $L(a,b)=\sum_{i=1}^{n}(y_i-ax_i-b)^2$；$b=\bar y-a\bar x$；$a=\frac{\sum x_iy_i-n\bar x\bar y}{\sum x_i^2-n\bar x^2}$ | 因求和项 $(1/n)$ 是正常数，最小化均值与最小化总和等价；U 形/S 形数据需非线性模型 |
+| K-means 目标 | 簇内平方误差 $E=\sum_{j=1}^{k}\sum_{x\in C_j}\|x-\mu_j\|^2$（课件例题逐点计算到中心距离平方和） | 需预设 $k$；对初始质心和特征尺度敏感；欧氏距离默认各维等权 |
+
+---
+
+## 模块五、六：神经网络与深度学习
+
+| 主题 | 公式 / 结论 | 备注 |
+| :--- | :--- | :--- |
+| M-P / Hebb | $y=f(\sum_i w_ix_i-\theta)$；$W_{ij}(t+1)=W_{ij}(t)+\eta y_iy_j$ | M-P 权重人工设定、不能学习；Hebb 规则体现“同步激活则连接增强” |
+| 感知机模型 | $f(x)=\mathrm{sign}(w\cdot x+b)$ | 点到超平面距离 $\frac{\|w\cdot x+b\|}{\|w\|}$；误分类点满足 $y_i(w\cdot x_i+b)\le 0$ |
+| 感知机损失与更新 | $L(w,b)=-\sum_{x_i\in M}y_i(w\cdot x_i+b)$；$w\leftarrow w+\eta y_ix_i,\ b\leftarrow b+\eta y_i$ | 这里 $L$ 省略了 $\frac{1}{\|w\|}$ 因子（感知机标准目标函数的常见简化写法） |
+| Sigmoid 与导数 | $\sigma(z)=\frac{1}{1+e^{-z}}$，$\sigma'(z)=\sigma(z)(1-\sigma(z))$ | 输出在 $(0,1)$；深层连乘 $O(1-O)$ 易使梯度衰减 |
+| BP 误差项 | 输出层 $\delta_j=o_j(1-o_j)(t_j-o_j)$；隐层 $\delta_j=o_j(1-o_j)\sum_k\delta_k w_{kj}$ | 权值增量 $\Delta w_{ji}=\eta\delta_j x_{ji}$，偏置增量 $\eta\delta_j$；注意谁是谁的下游 |
+| 批规范化 BN | $\hat z=\frac{z-\mu_{\mathcal B}}{\sqrt{\sigma_{\mathcal B}^2+\epsilon}}\odot\gamma+\beta$ | 小批量均值方差标准化 + 可学习缩放平移 $\gamma,\beta$；把输入拉回激活函数敏感区 |
+| 卷积输出尺寸 | 边长 $W_{\mathrm{out}}=\left\lfloor\frac{W-F+2P}{S}\right\rfloor+1$ | 课件 $32\times32$ 输入、$5\times5$ 核、步长 1、无填充：输出 $28\times28$；6 个核输出 $28\times28\times6$ |
+| 经典 CNN 结构 | LeNet-5：2 卷积 + 2 池化 + 3 全连接（共 7 层） | AlexNet（2012, 8 层）→ VGG（2014, 19 层, $3\times3$ 小核堆叠）→ GoogLeNet（2014, 22 层, Inception 并联）→ ResNet（2015, 152 层, 跳跃连接） |

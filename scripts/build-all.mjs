@@ -188,6 +188,7 @@ ${courseCardsHtml}
       <div class="hubs-links">
         <a class="hub-link" href="/compiler/13-quiz-master/">编译原理 · 全书习题汇总 &rarr;</a>
         <a class="hub-link" href="/se-req/16-quiz-master/">软件需求分析 · 全书习题汇总 &rarr;</a>
+        <a class="hub-link" href="/ai-intro/07-quiz-master/">人工智能导论 · 专题习题汇总 &rarr;</a>
       </div>
     </section>
   </main>

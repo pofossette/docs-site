@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "dev:compiler": "COURSE_ID=compiler astro dev",
     "dev:se-req": "COURSE_ID=se-req astro dev",
+    "dev:ai-intro": "COURSE_ID=ai-intro astro dev",
     "start": "astro dev",
     "build": "node scripts/build-all.mjs",
     "preview": "node scripts/preview.mjs",

@@ -58,7 +58,12 @@ export const ChapterExercises: React.FC<ChapterExercisesProps> = ({
 
   const resolvedHubHref = useMemo(() => {
     if (quizHubHref) return quizHubHref;
-    const hubSlug = course === 'compiler' ? '13-quiz-master' : '16-quiz-master';
+    const hubSlugs: Record<CourseId, string> = {
+      compiler: '13-quiz-master',
+      'se-req': '16-quiz-master',
+      'ai-intro': '07-quiz-master',
+    };
+    const hubSlug = hubSlugs[course];
     return `/${course}/${hubSlug}/?chapter=${encodeURIComponent(chapterSlug)}`;
   }, [quizHubHref, course, chapterSlug]);
 

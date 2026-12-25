@@ -46,6 +46,23 @@ export const COURSES = {
       '17-diagram-gallery',
     ],
   },
+  'ai-intro': {
+    id: 'ai-intro',
+    base: '/ai-intro',
+    title: '人工智能导论专题复习',
+    description: '覆盖知识表示、搜索求解、智能计算、机器学习、神经网络与深度学习的专题复习、公式推导与交互题库。',
+    reviewGroupLabel: '速查精编（串讲 · 公式 · 易错辨析）',
+    chapterGroupLabel: '六大专题复习与答题中心',
+    chapterSlugs: [
+      '01-knowledge-representation',
+      '02-search-strategies',
+      '03-intelligent-computation',
+      '04-machine-learning',
+      '05-neural-networks',
+      '06-deep-learning',
+      '07-quiz-master',
+    ],
+  },
 };
 
 export const DEFAULT_COURSE_ID = 'compiler';
